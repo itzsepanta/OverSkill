@@ -1,0 +1,16 @@
+name: Compatibility evidence
+description: Supply official documentation or an actual versioned OVER smoke result.
+body:
+  - type: input
+    id: platform
+    attributes:
+      label: Platform, surface, version, OS and model
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Documentation and runtime evidence
+      description: Include source URLs/date, installation path, discovery, reference loading, permissions and report results. State clearly if no runtime test ran. Redact private material.
+    validations:
+      required: true

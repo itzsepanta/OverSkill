@@ -1,0 +1,13 @@
+title = "OVER public project secret scan"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Local memory, virtual environments and Git internals are never published"
+paths = [
+  '''(?:^|[\\/])\.wolf[\\/]''',
+  '''(?:^|[\\/])\.venv[\\/]''',
+  '''(?:^|[\\/])\.git[\\/]''',
+  '''(?:^|[\\/])__pycache__[\\/]''',
+]

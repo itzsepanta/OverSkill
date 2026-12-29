@@ -1,0 +1,9 @@
+# Maintainer validation only. Normal skill use has no Python dependency.
+attrs==24.2.0
+jsonschema==4.23.0
+jsonschema-specifications==2024.10.1
+PyYAML==6.0.2
+referencing==0.35.1
+rpds-py==0.22.3
+rfc3339-validator==0.1.4
+six==1.17.0

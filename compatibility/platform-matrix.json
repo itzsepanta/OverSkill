@@ -1,0 +1,774 @@
+{
+  "schema_version": "0.2.0",
+  "platforms": [
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".opencode/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.config/opencode/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents relative resources and on-demand loading; source precedence and permissions are host-configured.",
+        "Actual smoke attempt blocked; see docs/host-smoke-tests.md. No completed OVER audit or runtime verification."
+      ],
+      "sources": [
+        {
+          "url": "https://opencode.ai/docs/skills/",
+          "evidence": "Documents relative resources and on-demand loading; source precedence and permissions are host-configured."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "blocked",
+        "reason": "Actual host run failed with provider.transport ECONNREFUSED before an audit completed.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "opencode",
+        "url": "https://opencode.ai/docs/skills/",
+        "retrieved_url": "https://opencode.ai/docs/skills/",
+        "http_status": 200,
+        "bytes": 81065,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:15.573074+00:00"
+      }
+    },
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".claude/skills"
+      ],
+      "user_paths": [
+        "~/.claude/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents native skills, supporting files and project/personal discovery; cloud sessions do not automatically read local personal skills."
+      ],
+      "sources": [
+        {
+          "url": "https://code.claude.com/docs/en/skills",
+          "evidence": "Documents native skills, supporting files and project/personal discovery; cloud sessions do not automatically read local personal skills."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "claude-code",
+        "url": "https://code.claude.com/docs/en/skills",
+        "retrieved_url": "https://code.claude.com/docs/en/skills",
+        "http_status": 200,
+        "bytes": 818963,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:26.506550+00:00"
+      }
+    },
+    {
+      "id": "codex",
+      "name": "OpenAI Codex",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Original developers.openai.com/codex/skills URL redirects here; documents native progressive skills and repository/user discovery. Some CLI versions omit descriptions from initial metadata.",
+        "Actual smoke attempt blocked; see docs/host-smoke-tests.md. No completed OVER audit or runtime verification."
+      ],
+      "sources": [
+        {
+          "url": "https://learn.chatgpt.com/docs/build-skills",
+          "evidence": "Original developers.openai.com/codex/skills URL redirects here; documents native progressive skills and repository/user discovery. Some CLI versions omit descriptions from initial metadata."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Read-only shell was authorized in a second attempt; local runtime provisioning failed before project inspection.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "blocked",
+        "reason": "Skill catalog discovery succeeded, but native and terminal file readers failed with runtime-provisioning unavailable.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "codex",
+        "url": "https://learn.chatgpt.com/docs/build-skills",
+        "retrieved_url": "https://learn.chatgpt.com/docs/build-skills",
+        "http_status": 200,
+        "bytes": 455409,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:16.498012+00:00"
+      }
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".gemini/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.gemini/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents native skills, bundled resources, aliases and explicit activation/management; workspace permissions and precedence apply."
+      ],
+      "sources": [
+        {
+          "url": "https://geminicli.com/docs/cli/skills/",
+          "evidence": "Documents native skills, bundled resources, aliases and explicit activation/management; workspace permissions and precedence apply."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "gemini-cli",
+        "url": "https://geminicli.com/docs/cli/skills/",
+        "retrieved_url": "https://geminicli.com/docs/cli/skills/",
+        "http_status": 200,
+        "bytes": 115022,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:15.117077+00:00"
+      }
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "status": "UNVERIFIED",
+      "support": "unknown",
+      "format": "Current host/version format requires verification",
+      "project_paths": [
+        ".cursor/skills"
+      ],
+      "user_paths": [
+        "~/.cursor/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Requested official URL redirected to https://docs.grok.com/build/agents-window/skills. Destination describes legacy Cursor directories; current Cursor product/version support is not established."
+      ],
+      "sources": [
+        {
+          "url": "https://cursor.com/docs/context/skills",
+          "evidence": "Requested official URL redirected to https://docs.grok.com/build/agents-window/skills. Destination describes legacy Cursor directories; current Cursor product/version support is not established."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Specific host format remains unverified.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Cursor executable/IDE unavailable; requested documentation URL redirects to a differently branded product.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "cursor",
+        "url": "https://cursor.com/docs/context/skills",
+        "retrieved_url": "https://docs.grok.com/build/agents-window/skills",
+        "http_status": 200,
+        "bytes": 434852,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:24.108926+00:00"
+      }
+    },
+    {
+      "id": "vscode-copilot",
+      "name": "VS Code Copilot harness",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".github/skills"
+      ],
+      "user_paths": [
+        "~/.copilot/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents harness-specific skill locations, standard metadata and supporting resources; IDE/harness/version controls apply."
+      ],
+      "sources": [
+        {
+          "url": "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference",
+          "evidence": "Documents harness-specific skill locations, standard metadata and supporting resources; IDE/harness/version controls apply."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "vscode-copilot",
+        "url": "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference",
+        "retrieved_url": "https://code.visualstudio.com/docs/agents/reference/agent-skills-reference",
+        "http_status": 200,
+        "bytes": 149828,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:16.279135+00:00"
+      }
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".github/skills",
+        ".claude/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.copilot/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents native skills across listed surfaces and project/personal paths; supported paths and personal-skill availability depend on surface and policy."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+          "evidence": "Documents native skills across listed surfaces and project/personal paths; supported paths and personal-skill availability depend on surface and policy."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "github-copilot",
+        "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+        "retrieved_url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+        "http_status": 200,
+        "bytes": 612236,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:17.875002+00:00"
+      }
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".cline/skills",
+        ".clinerules/skills",
+        ".claude/skills"
+      ],
+      "user_paths": [
+        "~/.cline/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents metadata/instruction/resource loading and native discovery; global skills can take precedence over project skills."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.cline.bot/customization/skills",
+          "evidence": "Documents metadata/instruction/resource loading and native discovery; global skills can take precedence over project skills."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "cline",
+        "url": "https://docs.cline.bot/customization/skills",
+        "retrieved_url": "https://docs.cline.bot/customization/skills",
+        "http_status": 200,
+        "bytes": 221649,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:17.207141+00:00"
+      }
+    },
+    {
+      "id": "roo-code",
+      "name": "Roo Code",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".roo/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.roo/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Official docs redirect here and document native skills, bundled files, mode targeting and name-matching symlinks."
+      ],
+      "sources": [
+        {
+          "url": "https://roocodeinc.github.io/Roo-Code/features/skills/",
+          "evidence": "Official docs redirect here and document native skills, bundled files, mode targeting and name-matching symlinks."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "roo-code",
+        "url": "https://roocodeinc.github.io/Roo-Code/features/skills/",
+        "retrieved_url": "https://roocodeinc.github.io/Roo-Code/features/skills/",
+        "http_status": 200,
+        "bytes": 70912,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:18.552940+00:00"
+      }
+    },
+    {
+      "id": "kilo-code",
+      "name": "Kilo Code",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".kilo/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.kilo/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Current docs use .kilo paths and standard Agent Skills; global/configured precedence and trusted-location execution behavior differ from project skills."
+      ],
+      "sources": [
+        {
+          "url": "https://kilo.ai/docs/customize/skills",
+          "evidence": "Current docs use .kilo paths and standard Agent Skills; global/configured precedence and trusted-location execution behavior differ from project skills."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "kilo-code",
+        "url": "https://kilo.ai/docs/customize/skills",
+        "retrieved_url": "https://kilo.ai/docs/customize/skills",
+        "http_status": 200,
+        "bytes": 122458,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:17.827663+00:00"
+      }
+    },
+    {
+      "id": "goose",
+      "name": "Goose",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents standard skills and bundled resources through host platform extension; old Skills extension behavior is version-dependent."
+      ],
+      "sources": [
+        {
+          "url": "https://goose-docs.ai/docs/guides/context-engineering/using-skills/",
+          "evidence": "Documents standard skills and bundled resources through host platform extension; old Skills extension behavior is version-dependent."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "goose",
+        "url": "https://goose-docs.ai/docs/guides/context-engineering/using-skills/",
+        "retrieved_url": "https://goose-docs.ai/docs/guides/context-engineering/using-skills/",
+        "http_status": 200,
+        "bytes": 87319,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:18.984914+00:00"
+      }
+    },
+    {
+      "id": "openhands",
+      "name": "OpenHands",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents standard on-demand skills and resources; legacy microagent format is distinct and optional trigger/path extensions are not needed by OVER."
+      ],
+      "sources": [
+        {
+          "url": "https://docs.openhands.dev/overview/skills",
+          "evidence": "Documents standard on-demand skills and resources; legacy microagent format is distinct and optional trigger/path extensions are not needed by OVER."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "openhands",
+        "url": "https://docs.openhands.dev/overview/skills",
+        "retrieved_url": "https://docs.openhands.dev/overview/skills",
+        "http_status": 200,
+        "bytes": 209842,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:20.496421+00:00"
+      }
+    },
+    {
+      "id": "amp",
+      "name": "Amp",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.config/agents/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents standard skills and project/personal discovery; configured search order and repository scopes can shadow local skill names."
+      ],
+      "sources": [
+        {
+          "url": "https://ampcode.com/docs/customize/skills",
+          "evidence": "Documents standard skills and project/personal discovery; configured search order and repository scopes can shadow local skill names."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "amp",
+        "url": "https://ampcode.com/docs/customize/skills",
+        "retrieved_url": "https://ampcode.com/docs/customize/skills",
+        "http_status": 200,
+        "bytes": 102580,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:20.329694+00:00"
+      }
+    },
+    {
+      "id": "qwen-code",
+      "name": "Qwen Code",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".qwen/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.qwen/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Documents native skills, resources and .qwen/.agents paths; .qwen takes priority for same-name skills."
+      ],
+      "sources": [
+        {
+          "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/",
+          "evidence": "Documents native skills, resources and .qwen/.agents paths; .qwen takes priority for same-name skills."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "qwen-code",
+        "url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/",
+        "retrieved_url": "https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/",
+        "http_status": 200,
+        "bytes": 666786,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:22.651237+00:00"
+      }
+    },
+    {
+      "id": "vscode-other",
+      "name": "Other VS Code-based agents",
+      "status": "UNVERIFIED",
+      "support": "unknown",
+      "format": "Current host/version format requires verification",
+      "project_paths": [],
+      "user_paths": [],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "VS Code documents that discovery and controls vary by agent harness. No blanket support claim for arbitrary extensions can be inferred."
+      ],
+      "sources": [
+        {
+          "url": "https://code.visualstudio.com/docs/agent-customization/agent-skills",
+          "evidence": "VS Code documents that discovery and controls vary by agent harness. No blanket support claim for arbitrary extensions can be inferred."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Specific host format remains unverified.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "No single host exists for unspecified VS Code extensions; choose a concrete extension/version first.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "vscode-other",
+        "url": "https://code.visualstudio.com/docs/agent-customization/agent-skills",
+        "retrieved_url": "https://code.visualstudio.com/docs/agent-customization/agent-skills",
+        "http_status": 200,
+        "bytes": 168020,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:35.961895+00:00"
+      }
+    },
+    {
+      "id": "kiro",
+      "name": "Kiro",
+      "status": "COMPATIBLE",
+      "support": "native",
+      "format": "Agent Skills SKILL.md with YAML name/description",
+      "project_paths": [
+        ".kiro/skills",
+        ".agents/skills"
+      ],
+      "user_paths": [
+        "~/.kiro/skills",
+        "~/.agents/skills"
+      ],
+      "installation": "Copy the complete over directory into one documented skill parent path; refresh or restart the host. Confirm the selected version and surface first.",
+      "reference_loading": "Supporting files loaded on demand through host file access; relative-path behavior for OVER has not been smoke-tested.",
+      "restrictions": [
+        "Custom agents require explicit skill:// resources; .agents aliases depend on CLI version.",
+        "No Kiro runtime test executed."
+      ],
+      "sources": [
+        {
+          "url": "https://kiro.dev/docs/skills/",
+          "evidence": "Documents native Agent Skills for IDE/CLI, .kiro/skills discovery, optional skill:// resources for custom agents and .agents aliases in CLI 3.7.1 or later."
+        }
+      ],
+      "last_checked": "2026-12-29",
+      "runtime_verified_at": null,
+      "smoke_evidence": [],
+      "frontmatter": "Standard name/description supported by the cited native skill documentation; OVER additionally uses standard license.",
+      "file_access": "Supporting files require actual host file access; a skill package grants no general workspace access.",
+      "terminal_access": "Session/tool permission dependent; not guaranteed by the skill loader. Not runtime-tested here.",
+      "permission_model": "Keep native host prompts, sandbox and trust settings; OVER does not preapprove tools or bypass review.",
+      "context_limits": "Progressive references reduce initial context; exact context budget is host/model/version dependent and unmeasured.",
+      "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
+      "runtime_test": {
+        "status": "not-available",
+        "reason": "Host executable or IDE agent not installed in the tested environment.",
+        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+      },
+      "documentation_check": {
+        "id": "kiro",
+        "url": "https://kiro.dev/docs/skills/",
+        "retrieved_url": "https://kiro.dev/docs/skills/",
+        "http_status": 200,
+        "bytes": 334059,
+        "skill_term_present": true,
+        "checked_at": "2026-12-29T19:42:23.405366+00:00"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+name: Report a defect
+description: Report reproducible instruction, schema, scoring or compatibility defects.
+body:
+  - type: markdown
+    attributes:
+      value: For sensitive vulnerabilities, follow SECURITY.md. Do not include secrets or private code.
+  - type: input
+    id: revision
+    attributes:
+      label: OVER revision and host/version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Minimal synthetic reproduction
+      description: Include mode, scope, expected/actual behavior and redacted evidence. Distinguish executed checks from assumptions.
+    validations:
+      required: true
+  - type: textarea
+    id: limitations
+    attributes:
+      label: Capabilities, permissions and limitations
+      description: Identify unavailable tools and whether the issue is documented behavior or an actual runtime observation.

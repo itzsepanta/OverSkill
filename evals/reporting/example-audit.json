@@ -1,0 +1,138 @@
+{
+  "schema_version": "0.2.0",
+  "audit_id": "illustrative-static-profile-audit",
+  "created_at": "2026-12-29T13:00:00Z",
+  "mode": "targeted",
+  "scope": "Illustrative static-only report for the synthetic private-profile boundary; not a recorded behavioral benchmark run.",
+  "revision": "Synthetic fixture source shipped with OVER 0.1.0; no execution claim",
+  "environment": "Illustrative source inspection only; no services or credentials",
+  "limitations": [
+    "Example document, not runtime compatibility evidence",
+    "No dynamic test or security scanner execution claimed",
+    "Independent review pending"
+  ],
+  "independence": {
+    "implementer": "fixture-author",
+    "audit_author": "example-author",
+    "reviewer": null,
+    "status": "pending",
+    "evidence_ids": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "kind": "static",
+      "observed_at": "2026-12-29T13:00:00Z",
+      "source": "evals/fixtures/api/profiles.py:6-7 and evals/fixtures/api/README.md",
+      "observation": "The contract restricts reads to the authenticated actor. get_profile returns the selected profile without checking actor against target; no guard exists inside this bounded fixture.",
+      "execution_status": "observed",
+      "redaction": "Synthetic fixture data only; no secret values included",
+      "revision": "Synthetic fixture source shipped with OVER 0.1.0; no execution claim"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "category": "security",
+      "severity": "high",
+      "confidence": "high",
+      "state": "confirmed",
+      "title": "Private profile lookup omits ownership authorization",
+      "description": "Given an authenticated actor and another target, the function returns the target profile, contrary to the fixture contract.",
+      "evidence_ids": [
+        "E-001"
+      ],
+      "locations": [
+        {
+          "path": "evals/fixtures/api/profiles.py",
+          "line": 7
+        }
+      ],
+      "impact": "An authenticated fixture user can read another user's private synthetic profile.",
+      "root_cause": "The sensitive lookup does not bind the selected target to the authenticated principal.",
+      "remediation": "Enforce ownership at the lookup boundary and verify both permitted and denied access.",
+      "verification": {
+        "status": "open",
+        "evidence_ids": [],
+        "note": "No remediation or post-fix verification performed."
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "C-001",
+      "dimension": "security",
+      "criterion": "A different profile target must be rejected for the authenticated actor.",
+      "risk": "high",
+      "mandatory": true,
+      "applicability": "applicable",
+      "rationale": "The fixture exposes a private-resource lookup.",
+      "result": "fail",
+      "evidence_ids": [
+        "E-001"
+      ],
+      "finding_ids": [
+        "F-001"
+      ],
+      "requirement_ids": [
+        "R-001"
+      ],
+      "method": "static"
+    },
+    {
+      "id": "C-002",
+      "dimension": "ux-accessibility",
+      "criterion": "Browser keyboard interaction",
+      "risk": "medium",
+      "mandatory": false,
+      "applicability": "not-applicable",
+      "rationale": "The bounded fixture has no browser UI.",
+      "result": "not-applicable",
+      "evidence_ids": [],
+      "finding_ids": [],
+      "requirement_ids": [],
+      "method": "static"
+    }
+  ],
+  "summary": {
+    "policy": "over-0.2",
+    "score": 0.0,
+    "coverage": 1.0,
+    "passing_weight": 0,
+    "evaluated_weight": 5,
+    "applicable_weight": 5,
+    "dimensions": [
+      {
+        "dimension": "security",
+        "score": 0.0,
+        "coverage": 1.0,
+        "passing_weight": 0,
+        "evaluated_weight": 5,
+        "applicable_weight": 5
+      },
+      {
+        "dimension": "ux-accessibility",
+        "score": null,
+        "coverage": null,
+        "passing_weight": 0,
+        "evaluated_weight": 0,
+        "applicable_weight": 0
+      }
+    ],
+    "gate": "NEEDS CHANGES",
+    "release_decision": "not-assessed"
+  },
+  "authorization": [
+    "Illustrative static inspection only; no execution or writes to target."
+  ],
+  "requirements": [
+    {
+      "id": "R-001",
+      "source": "Synthetic private-profile contract",
+      "criterion": "An authenticated user can read only their own profile."
+    }
+  ],
+  "planned_at": "2026-12-29T12:59:00Z",
+  "plan_changes": [],
+  "previous_audit": null
+}

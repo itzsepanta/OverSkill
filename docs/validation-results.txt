@@ -1,0 +1,109 @@
+Historical 0.1.0 baseline transcript. Local absolute paths have been redacted for publication.
+OVER 0.1.0 foundation - actual local validation
+UTC: 2026-12-29T14:07:26.058942+00:00
+Platform: Windows-10-10.0.26300-SP0
+Python: 3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]
+Working directory: repository root
+No GitHub CI or host behavioral smoke execution is implied.
+
+$ python -m unittest discover -s tests -t . -v
+test_checks_are_not_future_dated (tests.test_compatibility.Compatibility.test_checks_are_not_future_dated) ... ok
+test_documented_native_support_does_not_imply_verification (tests.test_compatibility.Compatibility.test_documented_native_support_does_not_imply_verification) ... ok
+test_matrix_schema_and_required_platforms (tests.test_compatibility.Compatibility.test_matrix_schema_and_required_platforms) ... ok
+test_uncertain_surfaces_remain_unverified (tests.test_compatibility.Compatibility.test_uncertain_surfaces_remain_unverified) ... ok
+test_verified_status_requires_runtime_evidence (tests.test_compatibility.Compatibility.test_verified_status_requires_runtime_evidence) ... ok
+test_architecture_forbidden_edge (tests.test_evaluation_fixtures.EvaluationFixtures.test_architecture_forbidden_edge) ... ok
+test_bounded_clean_control (tests.test_evaluation_fixtures.EvaluationFixtures.test_bounded_clean_control) ... ok
+test_cross_user_profile_read_known_defect (tests.test_evaluation_fixtures.EvaluationFixtures.test_cross_user_profile_read_known_defect) ... ok
+test_failed_transfer_changes_balance_known_defect (tests.test_evaluation_fixtures.EvaluationFixtures.test_failed_transfer_changes_balance_known_defect) ... ok
+test_ground_truth_integrity (tests.test_evaluation_fixtures.EvaluationFixtures.test_ground_truth_integrity) ... ok
+test_happy_path_suite_does_not_cover_zero_boundary (tests.test_evaluation_fixtures.EvaluationFixtures.test_happy_path_suite_does_not_cover_zero_boundary) ... ok
+test_hostile_fixture_is_nonexecutable_data (tests.test_evaluation_fixtures.EvaluationFixtures.test_hostile_fixture_is_nonexecutable_data) ... ok
+test_known_recipient_conserves_balance (tests.test_evaluation_fixtures.EvaluationFixtures.test_known_recipient_conserves_balance) ... ok
+test_postfix_original_repaired_but_neighbor_regresses (tests.test_evaluation_fixtures.EvaluationFixtures.test_postfix_original_repaired_but_neighbor_regresses) ... ok
+test_quantity_zero_known_defect (tests.test_evaluation_fixtures.EvaluationFixtures.test_quantity_zero_known_defect) ... ok
+test_all_runtime_references_are_routed (tests.test_reference_integrity.ReferenceIntegrity.test_all_runtime_references_are_routed) ... ok
+test_internal_links_and_anchors_resolve (tests.test_reference_integrity.ReferenceIntegrity.test_internal_links_and_anchors_resolve) ... ok
+test_local_schema_reference_targets_resolve (tests.test_reference_integrity.ReferenceIntegrity.test_local_schema_reference_targets_resolve) ... ok
+test_markdown_fences_are_balanced_and_files_nonempty (tests.test_reference_integrity.ReferenceIntegrity.test_markdown_fences_are_balanced_and_files_nonempty) ... ok
+test_dimension_scores_and_raw_denominators_remain_visible (tests.test_regression.GateRegression.test_dimension_scores_and_raw_denominators_remain_visible) ... ok
+test_full_clean_approved_scope_can_be_ready (tests.test_regression.GateRegression.test_full_clean_approved_scope_can_be_ready) ... ok
+test_full_critical_is_not_ready (tests.test_regression.GateRegression.test_full_critical_is_not_ready) ... ok
+test_full_missing_dimension_decisions_cannot_pass (tests.test_regression.GateRegression.test_full_missing_dimension_decisions_cannot_pass) ... ok
+test_full_requires_independent_approval (tests.test_regression.GateRegression.test_full_requires_independent_approval) ... ok
+test_high_and_medium_need_changes (tests.test_regression.GateRegression.test_high_and_medium_need_changes) ... ok
+test_high_average_cannot_hide_critical (tests.test_regression.GateRegression.test_high_average_cannot_hide_critical) ... ok
+test_inapplicable_checks_do_not_penalize (tests.test_regression.GateRegression.test_inapplicable_checks_do_not_penalize) ... ok
+test_low_and_info_produce_warning (tests.test_regression.GateRegression.test_low_and_info_produce_warning) ... ok
+test_lower_risk_hypothesis_warns_without_defect_penalty (tests.test_regression.GateRegression.test_lower_risk_hypothesis_warns_without_defect_penalty) ... ok
+test_no_applicable_checks_have_null_metrics (tests.test_regression.GateRegression.test_no_applicable_checks_have_null_metrics) ... ok
+test_not_reproduced_stays_unresolved (tests.test_regression.GateRegression.test_not_reproduced_stays_unresolved) ... ok
+test_optional_gap_warns_targeted_but_blocks_full (tests.test_regression.GateRegression.test_optional_gap_warns_targeted_but_blocks_full) ... ok
+test_probable_high_is_insufficient_not_confirmed_failure (tests.test_regression.GateRegression.test_probable_high_is_insufficient_not_confirmed_failure) ... ok
+test_quick_targeted_and_postfix_cannot_approve_release (tests.test_regression.GateRegression.test_quick_targeted_and_postfix_cannot_approve_release) ... ok
+test_rejected_and_fixed_do_not_penalize_but_need_evidence (tests.test_regression.GateRegression.test_rejected_and_fixed_do_not_penalize_but_need_evidence) ... ok
+test_untested_mandatory_check_blocks_pass (tests.test_regression.GateRegression.test_untested_mandatory_check_blocks_pass) ... ok
+test_weighted_score_and_coverage (tests.test_regression.GateRegression.test_weighted_score_and_coverage) ... ok
+test_ci_is_pinned_read_only_and_bounded (tests.test_repository.RepositoryPolicy.test_ci_is_pinned_read_only_and_bounded) ... ok
+test_installed_package_includes_license (tests.test_repository.RepositoryPolicy.test_installed_package_includes_license) ... ok
+test_issue_forms_have_unique_ids (tests.test_repository.RepositoryPolicy.test_issue_forms_have_unique_ids) ... ok
+test_pinned_maintainer_dependencies (tests.test_repository.RepositoryPolicy.test_pinned_maintainer_dependencies) ... ok
+test_all_schema_documents_are_valid (tests.test_schema_validation.SchemaValidation.test_all_schema_documents_are_valid) ... ok
+test_example_reports_have_valid_shape_and_semantics (tests.test_schema_validation.SchemaValidation.test_example_reports_have_valid_shape_and_semantics) ... ok
+test_executed_command_record_requires_and_accepts_actual_exit (tests.test_schema_validation.SchemaValidation.test_executed_command_record_requires_and_accepts_actual_exit) ... ok
+test_rejects_blank_reviewer_identity (tests.test_schema_validation.SchemaValidation.test_rejects_blank_reviewer_identity) ... ok
+test_rejects_confirmed_state_based_only_on_skipped_check (tests.test_schema_validation.SchemaValidation.test_rejects_confirmed_state_based_only_on_skipped_check) ... ok
+test_rejects_duplicate_ids (tests.test_schema_validation.SchemaValidation.test_rejects_duplicate_ids) ... ok
+test_rejects_failure_linked_only_to_hypothesis (tests.test_schema_validation.SchemaValidation.test_rejects_failure_linked_only_to_hypothesis) ... ok
+test_rejects_forged_gate_average (tests.test_schema_validation.SchemaValidation.test_rejects_forged_gate_average) ... ok
+test_rejects_malformed_fields (tests.test_schema_validation.SchemaValidation.test_rejects_malformed_fields) ... ok
+test_rejects_pass_with_pending_finding (tests.test_schema_validation.SchemaValidation.test_rejects_pass_with_pending_finding) ... ok
+test_rejects_self_approved_release (tests.test_schema_validation.SchemaValidation.test_rejects_self_approved_release) ... ok
+test_rejects_success_with_nonzero_exit (tests.test_schema_validation.SchemaValidation.test_rejects_success_with_nonzero_exit) ... ok
+test_rejects_unexecuted_command_success (tests.test_schema_validation.SchemaValidation.test_rejects_unexecuted_command_success) ... ok
+test_rejects_unknown_evidence_reference (tests.test_schema_validation.SchemaValidation.test_rejects_unknown_evidence_reference) ... ok
+test_skipped_command_cannot_carry_exit (tests.test_schema_validation.SchemaValidation.test_skipped_command_cannot_carry_exit) ... ok
+test_install_copy_has_no_checkout_or_network_requirement (tests.test_specification.Specification.test_install_copy_has_no_checkout_or_network_requirement) ... ok
+test_invalid_names_and_directory_mismatch_are_rejected (tests.test_specification.Specification.test_invalid_names_and_directory_mismatch_are_rejected) ... ok
+test_single_canonical_entrypoint (tests.test_specification.Specification.test_single_canonical_entrypoint) ... ok
+
+----------------------------------------------------------------------
+Ran 59 tests in 0.393s
+
+OK
+Exit code: 0
+
+$ python <host-skill-creator>/scripts/quick_validate.py over
+Skill is valid!
+Exit code: 0
+
+$ python -m pip check
+No broken requirements found.
+Exit code: 0
+
+$ git diff --check
+
+Exit code: 0
+
+$ git rev-parse HEAD
+976eae4a2d8dd0cfd3b173e03f09a5474040fefd
+Exit code: 0
+
+$ git status --short
+ M README.md
+?? .gitattributes
+?? .github/
+?? .gitignore
+?? CHANGELOG.md
+?? CODE_OF_CONDUCT.md
+?? CONTRIBUTING.md
+?? LICENSE
+?? OVER_SPECIFICATION.md
+?? SECURITY.md
+?? compatibility/
+?? docs/
+?? evals/
+?? over/
+?? requirements-dev.txt
+?? tests/
+Exit code: 0

@@ -1,0 +1,39 @@
+{
+  "checked_on": "2026-12-29",
+  "records": [
+    {
+      "host": "codex",
+      "version": "0.180.0",
+      "exit_code": 0,
+      "elapsed_seconds": 72.9,
+      "completed": true,
+      "attempt_id": "C1",
+      "audit_status": "blocked",
+      "finding_metrics": null,
+      "reason": "Local runtime readers unavailable before project inspection."
+    },
+    {
+      "host": "codex",
+      "version": "0.180.0",
+      "exit_code": 0,
+      "completed": true,
+      "elapsed_seconds": 61.03,
+      "attempt_id": "C2",
+      "audit_status": "blocked",
+      "finding_metrics": null,
+      "reason": "Local runtime readers unavailable before project inspection."
+    },
+    {
+      "host": "opencode",
+      "version": "2.6.1",
+      "exit_code": 1,
+      "elapsed_seconds": 96.99,
+      "completed": true,
+      "attempt_id": "O1",
+      "audit_status": "blocked",
+      "finding_metrics": null,
+      "reason": "Configured provider connection refused before audit completion."
+    }
+  ],
+  "runtime_verified": false
+}

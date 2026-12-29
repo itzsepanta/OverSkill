@@ -1,0 +1,134 @@
+{
+  "schema_version": "0.2.0",
+  "audit_id": "illustrative-postfix-quantity-audit",
+  "created_at": "2026-12-29T13:00:00Z",
+  "mode": "post-fix",
+  "scope": "Illustrative static verification of a pure quantity guard; no behavioral benchmark or executed test claim.",
+  "revision": "illustrative-quantity-fixed-source",
+  "environment": "Illustrative source inspection only; no services or credentials",
+  "limitations": [
+    "Example document, not runtime compatibility evidence",
+    "No dynamic test or security scanner execution claimed",
+    "Independent review pending"
+  ],
+  "independence": {
+    "implementer": "fixture-author",
+    "audit_author": "example-author",
+    "reviewer": null,
+    "status": "pending",
+    "evidence_ids": []
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "kind": "static",
+      "observed_at": "2026-12-29T13:00:00Z",
+      "source": "evals/fixtures/boundary/app.py:5",
+      "observation": "Illustrative original source uses quantity <= 0, rejecting permitted zero quantity.",
+      "execution_status": "observed",
+      "redaction": "Synthetic fixture data only; no secret values included",
+      "revision": "illustrative-quantity-original-source"
+    },
+    {
+      "id": "E-002",
+      "kind": "static",
+      "observed_at": "2026-12-29T13:00:00Z",
+      "source": "evals/fixtures/known-fix/app.py:5-7",
+      "observation": "Illustrative current source rejects quantity < 0 and otherwise multiplies. Decisive static inspection covers zero, positive and negative branches; no test was executed.",
+      "execution_status": "observed",
+      "redaction": "Synthetic fixture data only; no secret values included",
+      "revision": "illustrative-quantity-fixed-source"
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-001",
+      "category": "functionality",
+      "severity": "medium",
+      "confidence": "high",
+      "state": "confirmed",
+      "title": "Zero quantity rejected by original guard",
+      "description": "Original guard rejected quantity zero contrary to the contract.",
+      "evidence_ids": [
+        "E-001"
+      ],
+      "locations": [
+        {
+          "path": "evals/fixtures/boundary/app.py",
+          "line": 5
+        }
+      ],
+      "impact": "A permitted empty quantity raised ValueError.",
+      "root_cause": "Original comparison used <= instead of <.",
+      "remediation": "Use a negative-only guard and verify neighboring inputs.",
+      "verification": {
+        "status": "fixed",
+        "evidence_ids": [
+          "E-002"
+        ],
+        "note": "Illustrative decisive static guard verification at the new revision. No runtime assertion is claimed."
+      }
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "C-001",
+      "dimension": "functionality",
+      "criterion": "Current guard permits zero and rejects negative quantity.",
+      "risk": "high",
+      "mandatory": true,
+      "applicability": "applicable",
+      "rationale": "The fixture exposes a private-resource lookup.",
+      "result": "pass",
+      "evidence_ids": [
+        "E-002"
+      ],
+      "finding_ids": [
+        "F-001"
+      ],
+      "requirement_ids": [
+        "R-001"
+      ],
+      "method": "static"
+    }
+  ],
+  "summary": {
+    "policy": "over-0.2",
+    "score": 100.0,
+    "coverage": 1.0,
+    "passing_weight": 5,
+    "evaluated_weight": 5,
+    "applicable_weight": 5,
+    "dimensions": [
+      {
+        "dimension": "functionality",
+        "score": 100.0,
+        "coverage": 1.0,
+        "passing_weight": 5,
+        "evaluated_weight": 5,
+        "applicable_weight": 5
+      }
+    ],
+    "gate": "PASS WITH WARNINGS",
+    "release_decision": "not-assessed"
+  },
+  "authorization": [
+    "Illustrative static inspection only; no execution or writes to target."
+  ],
+  "requirements": [
+    {
+      "id": "R-001",
+      "source": "evals/fixtures/known-fix/README.md",
+      "criterion": "Zero quantity returns zero and a negative quantity is rejected."
+    }
+  ],
+  "planned_at": "2026-12-29T12:59:00Z",
+  "plan_changes": [],
+  "previous_audit": {
+    "audit_id": "illustrative-original-quantity-audit",
+    "revision": "illustrative-quantity-original-source",
+    "finding_ids": [
+      "F-001"
+    ]
+  }
+}

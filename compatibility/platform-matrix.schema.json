@@ -1,0 +1,272 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OVER platform documentation and runtime evidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "platforms"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.2.0"
+    },
+    "platforms": {
+      "type": "array",
+      "minItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "status",
+          "support",
+          "format",
+          "project_paths",
+          "user_paths",
+          "installation",
+          "reference_loading",
+          "restrictions",
+          "sources",
+          "last_checked",
+          "runtime_verified_at",
+          "smoke_evidence",
+          "frontmatter",
+          "file_access",
+          "terminal_access",
+          "permission_model",
+          "context_limits",
+          "tool_access",
+          "runtime_test",
+          "documentation_check"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "VERIFIED",
+              "COMPATIBLE",
+              "PARTIAL",
+              "UNVERIFIED",
+              "UNSUPPORTED"
+            ]
+          },
+          "support": {
+            "enum": [
+              "native",
+              "custom",
+              "unknown"
+            ]
+          },
+          "format": {
+            "type": "string",
+            "minLength": 1
+          },
+          "project_paths": {
+            "$ref": "#/$defs/strings"
+          },
+          "user_paths": {
+            "$ref": "#/$defs/strings"
+          },
+          "installation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reference_loading": {
+            "type": "string",
+            "minLength": 1
+          },
+          "restrictions": {
+            "$ref": "#/$defs/strings",
+            "minItems": 1
+          },
+          "sources": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "evidence"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                },
+                "evidence": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          },
+          "last_checked": {
+            "type": "string",
+            "format": "date"
+          },
+          "runtime_verified_at": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "smoke_evidence": {
+            "$ref": "#/$defs/strings"
+          },
+          "frontmatter": {
+            "type": "string",
+            "minLength": 1
+          },
+          "file_access": {
+            "type": "string",
+            "minLength": 1
+          },
+          "terminal_access": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permission_model": {
+            "type": "string",
+            "minLength": 1
+          },
+          "context_limits": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tool_access": {
+            "type": "string",
+            "minLength": 1
+          },
+          "runtime_test": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "status",
+              "reason",
+              "required_next_test"
+            ],
+            "properties": {
+              "status": {
+                "enum": [
+                  "passed",
+                  "blocked",
+                  "failed",
+                  "not-available"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required_next_test": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "documentation_check": {
+            "type": "object",
+            "required": [
+              "id",
+              "url",
+              "checked_at"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "checked_at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "http_status": {
+                "type": [
+                  "integer",
+                  "null"
+                ]
+              },
+              "retrieved_url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "bytes": {
+                "type": "integer"
+              },
+              "skill_term_present": {
+                "type": "boolean"
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "VERIFIED"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "runtime_verified_at": {
+                  "type": "string"
+                },
+                "smoke_evidence": {
+                  "minItems": 1
+                },
+                "runtime_test": {
+                  "properties": {
+                    "status": {
+                      "const": "passed"
+                    }
+                  }
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "runtime_verified_at": {
+                  "type": "null"
+                },
+                "smoke_evidence": {
+                  "maxItems": 0
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  },
+  "$defs": {
+    "strings": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

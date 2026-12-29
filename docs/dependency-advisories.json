@@ -1,0 +1,47 @@
+{
+  "source": "https://api.osv.dev/v1/querybatch",
+  "checked_at": "2026-12-29T19:49:18.005352+00:00",
+  "scope": "Eight pinned maintainer dependencies; advisory lookup only, not a proof of supply-chain safety. No project content sent.",
+  "packages": [
+    {
+      "name": "attrs",
+      "version": "24.2.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "jsonschema",
+      "version": "4.23.0",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "jsonschema-specifications",
+      "version": "2024.10.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.2",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "referencing",
+      "version": "0.35.1",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rpds-py",
+      "version": "0.22.3",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "rfc3339-validator",
+      "version": "0.1.4",
+      "vulnerability_ids": []
+    },
+    {
+      "name": "six",
+      "version": "1.17.0",
+      "vulnerability_ids": []
+    }
+  ]
+}
