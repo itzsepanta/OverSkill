@@ -100,7 +100,9 @@ Before deleting feat/over-quality-hardening, fetch confirmed zero unique commits
 
 ## Publication and CI
 
-The implementation and validation package was committed and pushed normally to `main` at `a63b80f29d9d0f7567bf597d5d893b6761792cf7`. The report-containing publication head is supplied exactly in the final handover after this documentation commit; no history rewrite or force push is used. Earlier green checks are not counted as final-head verification. The [CI ledger](final-ci-results.json) records the exact final-head workflow runs and five successful jobs after publication.
+The implementation and validation package was committed and pushed normally to `main` at `a63b80f29d9d0f7567bf597d5d893b6761792cf7`. Report revision `44e7ffc9d5dd1baa21821ef69b7bf861a201969b` followed normally. **All three workflows / five jobs passed on each exact revision.** For the report revision: [Linux/Windows compatibility](https://github.com/itzsepanta/OverSkill/actions/runs/52698519592), [Python 3.11/3.12 fixtures and benchmark reproduction](https://github.com/itzsepanta/OverSkill/actions/runs/52698519615), [specification/report/security](https://github.com/itzsepanta/OverSkill/actions/runs/52698519580). The [CI ledger](final-ci-results.json) records exact heads, job IDs, steps and conclusions.
+
+This final evidence-only receipt commit contains the preceding actual results. Its own SHA cannot appear inside itself; the final handover supplies that exact head and its fresh five-job CI outcome after push. Do not treat the preceding runs as proof of a later revision. No source, test, fixture, workflow or package byte changed in the evidence receipt. Local/remote main matched and the tree was clean at both earlier push checkpoints; the same checks and final-head CI are performed again before handover. No release is published.
 
 ## Acceptance decision
 
@@ -112,7 +114,7 @@ The implementation and validation package was committed and pushed normally to `
 | Canonical structured behavioral reports / final 0.3 behavioral run | **Incomplete:** 0/26 old case objects conform; final-version rerun pending |
 | Codex/OpenCode runtime / compatibility truthfulness | Accurate status recorded; **native runtime remains blocked** |
 | Security / dependencies | Bounded checks passed; unauthenticated provenance remains a design limitation |
-| Final-head CI / main synchronization / clean worktree | Pending publication validation |
+| Recorded implementation/report CI / main synchronization | Passed on both exact revisions above; final receipt-head CI and clean synchronization are supplied in final handover |
 | Safe obsolete-branch cleanup / main-only policy | Passed; only main remains |
 | Required independent release approval | **Withheld; not obtained** |
 

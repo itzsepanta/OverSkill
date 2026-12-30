@@ -183,5 +183,32 @@
     }
   ],
   "native_runtime": "blocked; see host-attempts.json; process exit 0 is not audit success",
-  "release_decision": "NOT RELEASE READY"
+  "release_decision": "NOT RELEASE READY",
+  "committed_implementation": "a63b80f29d9d0f7567bf597d5d893b6761792cf7",
+  "committed_report": "44e7ffc9d5dd1baa21821ef69b7bf861a201969b",
+  "post_commit_verification": {
+    "core_bytes": "Committed package and tests exactly match validated local digests",
+    "staged_whitespace_exit": 0,
+    "staged_secret_scan_exit": 0,
+    "reference_privacy_tests": 8,
+    "reference_privacy_exit": 0,
+    "unique_branch_commits": 0,
+    "branch_tree_comparison_exit": 0,
+    "remote_main_preservation_exit": 0,
+    "obsolete_branch_protected": false,
+    "deleted_local": "feat/over-quality-hardening",
+    "deleted_remote": "feat/over-quality-hardening",
+    "deletion_exit_codes": [
+      0,
+      0
+    ],
+    "remaining_local_development_branches": [
+      "main"
+    ],
+    "remaining_remote_development_branches": [
+      "main"
+    ],
+    "worktrees": 1,
+    "ci": "Five successful jobs on both implementation and report commits; see final-ci-results.json. Final receipt-head results are separately supplied in final handover."
+  }
 }
