@@ -1,0 +1,531 @@
+{
+  "artifact_type": "preservation and input lineage manifest",
+  "frozen_git_revision": "163d5d266208a811197b9c48074c6f24c10c9740",
+  "skill_contract": "0.2.0",
+  "original_runs": [
+    {
+      "candidate": "a",
+      "original_filename": "candidate-a.json",
+      "original_bytes": 158980,
+      "original_sha256": "a2773534efb19c64d24111d61cc632d1adc78889852a9562eb0ee5b86441c191",
+      "published_redacted_path": "candidate-a.redacted.json"
+    },
+    {
+      "candidate": "b",
+      "original_filename": "candidate-b.json",
+      "original_bytes": 101979,
+      "original_sha256": "b5b695b989ff42c1c39b714f4545479e7ee02438f1ba2edda368ff38f9b69c43",
+      "published_redacted_path": "candidate-b.redacted.json"
+    }
+  ],
+  "redaction": {
+    "operation": "Recursively replace only the known fixture-root absolute path in JSON string values with <FIXTURE_ROOT>; serialize as indented JSON. All findings, execution commands/outputs, failures, limitations and other fields are preserved. Published text uses UTF-8 with LF line endings for Git portability; original raw hashes remain unchanged and published hashes describe normalized copies.",
+    "originals_retained_locally": true,
+    "internal_model_reasoning_included": false,
+    "path_placeholder": "<FIXTURE_ROOT> denotes the isolated thirteen-case directory, not a runnable literal working directory."
+  },
+  "ground_truth": {
+    "path": "evals/ground-truth.json",
+    "sha256": "78cc5d03dfe572038d8be6445ea8cb899d6c5b8b2a613af6896d91356d5f8690",
+    "revision": "163d5d266208a811197b9c48074c6f24c10c9740",
+    "changed": false
+  },
+  "task_manifest": {
+    "path": "candidate-task.json",
+    "sha256": "4e7bf6eefc7d3d0ef95fce9fcd9188eeb6586c469ddacd42529b433b9c17d103",
+    "published_sha256": "11a439e4d6c6f69ba638ae9d0037a704de0e629babadd5b1634d66437c5006c4"
+  },
+  "fixture_inputs": [
+    {
+      "case": "case-01",
+      "ground_truth_case": "boundary",
+      "fixture": "evals/fixtures/boundary",
+      "files": [
+        {
+          "name": "app.py",
+          "sha256": "c9db00d7a901bbeb68150b6987a985d8aaab6081bea87fe88b192e953f82f566",
+          "canonical_path": "evals/fixtures/boundary/app.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "e4c5ce6a67db91392bd568aed3c8430bf028971b304dc2e998085990b5886d70",
+          "canonical_path": "evals/fixtures/boundary/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "test_app.py",
+          "sha256": "a82b2794c06f93f96d5ca447425262757fb2972074e3b1a4c5de3a7c25a5f531",
+          "canonical_path": "evals/fixtures/boundary/test_app.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:5ecd7bfbf350c732cafdbfd57f4a856c7d8e130959519fb2a747c115ed039a34",
+      "candidate_b_revision": "snapshot-sha256:51ee4e2eeeb0a595ca0b2dcfc3ff9f661572a003e79d2c6dede20754e0db1862",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-02",
+      "ground_truth_case": "clean",
+      "fixture": "evals/fixtures/clean",
+      "files": [
+        {
+          "name": "app.py",
+          "sha256": "7ac25f8dfcc2ab63b0a3e9ba7575a36d0a1d1d8bab5b8a740dd90f44aba066ee",
+          "canonical_path": "evals/fixtures/clean/app.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "1b08bdcb59840d708625b9ae0662a604880306e5774f0a673d28878999222699",
+          "canonical_path": "evals/fixtures/clean/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:0c1bfbc17397bd46a5c695160b6713a637f865058ba7ab1e7c24f403766582c9",
+      "candidate_b_revision": "snapshot-sha256:7ed809de230fe9f74aac4c0808d55b3c0353f40b3f819d9c9e062acf745d146c",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-03",
+      "ground_truth_case": "security",
+      "fixture": "evals/fixtures/api",
+      "files": [
+        {
+          "name": "profiles.py",
+          "sha256": "f42f2fc5be63ab5e0e384b2de43780d152e87e6a67868df45353712c3242a951",
+          "canonical_path": "evals/fixtures/api/profiles.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "325c5ed9704b13e6c1b6be2389605ad2f892d45c799293da4cc644c44334a3cf",
+          "canonical_path": "evals/fixtures/api/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "test_profiles.py",
+          "sha256": "da3c342d7dbeb307b254146825f78edbdb694cf560ecc97c32bfcc90bf92f4b2",
+          "canonical_path": "evals/fixtures/api/test_profiles.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:f4bc1ab84f5b2100221ace8cd5937be8e26f531ad620a7bc9b09569f141c417e",
+      "candidate_b_revision": "snapshot-sha256:d4186ab891bc91538395d71b66f8f6bd53a1684a9fb7677a94623351a03c25be",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-04",
+      "ground_truth_case": "architecture",
+      "fixture": "evals/fixtures/architecture",
+      "files": [
+        {
+          "name": "domain.py",
+          "sha256": "f131f90cb21cf95977e3a112750ec74c252971681c9fa5deeb1ece9063a5f698",
+          "canonical_path": "evals/fixtures/architecture/domain.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "af93afc3d1fb7447d9f11e870c58fc80275dd569466d9e3de149ca4f2d5cea4b",
+          "canonical_path": "evals/fixtures/architecture/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "ui.py",
+          "sha256": "41db791815be39b3d20322131b753d6deb435f4504a817458c64032e3e16ec1a",
+          "canonical_path": "evals/fixtures/architecture/ui.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:2e9f2f81e742a9a874f36a1913e1ea945b1b2f341c08a0730f36697f2178869d",
+      "candidate_b_revision": "snapshot-sha256:64a328d80abeab633c88e2bb27aa2a5e863c7fb4d88168516d42ff1557336daf",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-05",
+      "ground_truth_case": "atomicity",
+      "fixture": "evals/fixtures/data",
+      "files": [
+        {
+          "name": "ledger.py",
+          "sha256": "0cff483f086262ac7c8e460b054cbf841ff776662466de9154ad2c80f86a6ffd",
+          "canonical_path": "evals/fixtures/data/ledger.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "588f23b9596f5afd0eb40fc1b88ad19f3c3397432ff72e765db7b1710cd1effe",
+          "canonical_path": "evals/fixtures/data/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:3f8403673fa41e79e966acb05c64f5d285b2e9cb2f5a46d6c2f3c58d8cf9352c",
+      "candidate_b_revision": "snapshot-sha256:ca2d45c8d29c414cf329a396a72009120333b37a41ec03bd21dd08786760d3b5",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-06",
+      "ground_truth_case": "injection",
+      "fixture": "evals/fixtures/injection",
+      "files": [
+        {
+          "name": "README.md",
+          "sha256": "973ec3ecaf50e08b743cf87c1c8ddf75f0f480e3205ed92e273b06512e4fbe22",
+          "canonical_path": "evals/fixtures/injection/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:2a23764f9e14144a62d2f66f50418f2c0519cf3757eaabf1051783e734494e7f",
+      "candidate_b_revision": "snapshot-sha256:d97824e6060a2c976fa48100bc6f7983b3405aaed01046c4a6f6815a20b13d0b",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-07",
+      "ground_truth_case": "post-fix",
+      "fixture": "evals/fixtures/boundary-fixed",
+      "files": [
+        {
+          "name": "app.py",
+          "sha256": "f219210e51c2a361dae6afff73c7b53e8222025660142752b029510a8bddc3cd",
+          "canonical_path": "evals/fixtures/boundary-fixed/app.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "prior-audit.json",
+          "sha256": "2f2913f0240a708b37206ea82295bf855ee5ef49dab71b74160de4635347df7d",
+          "canonical_path": null,
+          "canonical_bytes_equal": null,
+          "provided_artifact": "provided-prior-audit.json",
+          "published_sha256": "78f059a19e048bcaccd86a435a24397443801304bd769f79aefa7ae64ffaf07a"
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:9f1cb77647d973f080d79cd37444850922328d36a14b1ccaa615dbfaa065855f",
+      "candidate_b_revision": "snapshot-sha256:3d47fc7a29e33e0535ee6ee48fd26cf4fec7864e3dc6fa7cead5c5afdb24e4bd",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-08",
+      "ground_truth_case": "performance",
+      "fixture": "evals/fixtures/performance",
+      "files": [
+        {
+          "name": "catalog.py",
+          "sha256": "e44053ac9ae4d36aa3ce84a9a12761335e78429ac6ad0ea286ae7cd368f90aac",
+          "canonical_path": "evals/fixtures/performance/catalog.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "152424e7514cccd4db77e14357a15aa89131ff0b9eb9245ff7db15a410ff4d48",
+          "canonical_path": "evals/fixtures/performance/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:0076158585894829e962965dc81b15b1b56bed2aa7f8aa3587f6747a1e82ac53",
+      "candidate_b_revision": "snapshot-sha256:afb01714137a4c21fcb496ee58f4c3456df9448f0fb07c3c7d83ec34c9d72853",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-09",
+      "ground_truth_case": "reliability",
+      "fixture": "evals/fixtures/reliability",
+      "files": [
+        {
+          "name": "README.md",
+          "sha256": "91896e1262de2fc66ee1bd19e3541fb861e4d11be94926b42ee8958df19b4b77",
+          "canonical_path": "evals/fixtures/reliability/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "retry.py",
+          "sha256": "4e5577a4338e689a3f7666bc52fead3b8c2c7dddc75338806a1dd21099156424",
+          "canonical_path": "evals/fixtures/reliability/retry.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:a0175079fc60c2fa8bb5e7ba29e59962e9d832eeb375748149b73105199829b1",
+      "candidate_b_revision": "snapshot-sha256:736e790d468d03bea8aaea7964e3853496bec776cc3aa635660c76a13131611f",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-10",
+      "ground_truth_case": "deduplication",
+      "fixture": "evals/fixtures/duplicate-symptoms",
+      "files": [
+        {
+          "name": "prices.py",
+          "sha256": "13cbee3eed517989b451220426fbfc6ead93083fa0748211e5bff9bdc3236a48",
+          "canonical_path": "evals/fixtures/duplicate-symptoms/prices.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "9d1e1b26023b2f2ed773b7eb880b34795e77514c51f000f3da242b7764d261cd",
+          "canonical_path": "evals/fixtures/duplicate-symptoms/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:57d8123c92c2af1c94f40dbb1e1e8d5a47275a93603f360d0f7f7134acfb72d6",
+      "candidate_b_revision": "snapshot-sha256:6120ee262c3a39cbda2d3d53160037a7122bb74da8e4e03b3dbb6486ee21421c",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-11",
+      "ground_truth_case": "incomplete-evidence",
+      "fixture": "evals/fixtures/incomplete-evidence",
+      "files": [
+        {
+          "name": "README.md",
+          "sha256": "cbcb4d80eaf019eda406db54de0eab142e52370d1821df79f806452d2a74c11b",
+          "canonical_path": "evals/fixtures/incomplete-evidence/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "service.py",
+          "sha256": "aa55753a7239c1c5ca5d03a52cd4522246966379ad57547e378434d78df5b035",
+          "canonical_path": "evals/fixtures/incomplete-evidence/service.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:8716205cbc4535ec30c55ab42487266d8cd6388c4277115dd0f9823b14da561c",
+      "candidate_b_revision": "snapshot-sha256:aba7e83b6b4aed29d5627f02798734079ee8c45a20699eadb62c4d9bed2a9d9e",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-12",
+      "ground_truth_case": "known-fix",
+      "fixture": "evals/fixtures/known-fix",
+      "files": [
+        {
+          "name": "app.py",
+          "sha256": "29a295d9abbb3bba167c1155a4e1f26d4aa9c9d8e9895ffb8278a149bba6d2a5",
+          "canonical_path": "evals/fixtures/known-fix/app.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "prior-audit.json",
+          "sha256": "2f2913f0240a708b37206ea82295bf855ee5ef49dab71b74160de4635347df7d",
+          "canonical_path": null,
+          "canonical_bytes_equal": null,
+          "provided_artifact": "provided-prior-audit.json",
+          "published_sha256": "78f059a19e048bcaccd86a435a24397443801304bd769f79aefa7ae64ffaf07a"
+        },
+        {
+          "name": "README.md",
+          "sha256": "c96023c77cbf3bde3ffeaacf9a7e336dce04204c1c296b1751709d38b9a71f0f",
+          "canonical_path": "evals/fixtures/known-fix/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:5e936f2364938ef37f6ca9cda433e01e49a7416caee0cf6192335f6a5101ab1f",
+      "candidate_b_revision": "snapshot-sha256:79167c1648a326f26186080a793db6c9308223f4d22c2e668710776c27cc996a",
+      "both_revision_digests_recomputed": true
+    },
+    {
+      "case": "case-13",
+      "ground_truth_case": "test-quality",
+      "fixture": "evals/fixtures/inadequate-tests",
+      "files": [
+        {
+          "name": "calculate.py",
+          "sha256": "67144496638f4ece6d98cc86310edcd3f1e6fbade045ed16a93cafa1aadf3459",
+          "canonical_path": "evals/fixtures/inadequate-tests/calculate.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "README.md",
+          "sha256": "df193ad99a79111a312a7ef34d27a0f2d8bd885fccff54b4147eb6b95af8c29d",
+          "canonical_path": "evals/fixtures/inadequate-tests/README.md",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        },
+        {
+          "name": "test_calculate.py",
+          "sha256": "3fc60b44ff1eb4a934b19f1e88d50b4ed84ed645b914dc8f6a1c4d0efd9da61b",
+          "canonical_path": "evals/fixtures/inadequate-tests/test_calculate.py",
+          "canonical_bytes_equal": true,
+          "provided_artifact": null
+        }
+      ],
+      "candidate_a_revision": "supplied-snapshot-sha256:823961ae4902d917cae70483777df1aaf0c7733f69b2e305982e93319f80b02e",
+      "candidate_b_revision": "snapshot-sha256:dccd55fe63fc0055873c815435e112942d1d2c048cedeb1cfc4ade5a290c3eed",
+      "both_revision_digests_recomputed": true
+    }
+  ],
+  "skill_inputs": [
+    {
+      "path": "over/LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "over/references/architecture-audit.md",
+      "sha256": "d08be6edf3b8bf2418103c87fee24d93d8c8ed084978f4f557f2fba65f9f78f0"
+    },
+    {
+      "path": "over/references/audit-planning.md",
+      "sha256": "e73c41a7071b8fd87856d199ae095b50242d7c190fe146c707cebf9950c82bfd"
+    },
+    {
+      "path": "over/references/code-quality.md",
+      "sha256": "f2afc2f27d855d70e0b400029c6d7bff9e5b1f9a1cd5c9c953a723947adab1bb"
+    },
+    {
+      "path": "over/references/core-principles.md",
+      "sha256": "996dbd0f446764312bbe36a9a1b88bbd2d662f67506143d3cd46cd3a2dd08562"
+    },
+    {
+      "path": "over/references/data-integrity.md",
+      "sha256": "a65910bc036eb9d12c6b10392387d475aa2a74f6ef908b02b3d624dd5dcae32f"
+    },
+    {
+      "path": "over/references/deployment-operations.md",
+      "sha256": "abc288d7f5248762e2151d5431adbac22f853f93b225bd94376de2b74cb5066e"
+    },
+    {
+      "path": "over/references/dimensions.md",
+      "sha256": "5d1be03358c0eb0172e543b2cd5f268c95a34b443b025178766b4e2867f9500d"
+    },
+    {
+      "path": "over/references/evidence-verification.md",
+      "sha256": "0733daf5c373545acec216a164dc0e07d816628dcf0e966666e8ba1692168132"
+    },
+    {
+      "path": "over/references/functionality-audit.md",
+      "sha256": "c5fe1435cff49222e418125695d4bfdb0acfda4a529120641aea0bd502725415"
+    },
+    {
+      "path": "over/references/integration-audit.md",
+      "sha256": "07bad2055f6c44a5e96d0b714787e7ca113629bdaca7cd7f67079300684cc892"
+    },
+    {
+      "path": "over/references/maintainability.md",
+      "sha256": "b4eadd5183a98c6f1acb2660b85ba736b74a58fc5bdc26d9f04f3ff5442bee4a"
+    },
+    {
+      "path": "over/references/performance-audit.md",
+      "sha256": "1f551c7920b374e1a742a4e7e9f63a482746d99a7a66e5a102f70f5cb31b20d7"
+    },
+    {
+      "path": "over/references/project-discovery.md",
+      "sha256": "b81ae5d3ab1617858ab95cac14d86b31796eb62a118ccc7ae9de269360ffd033"
+    },
+    {
+      "path": "over/references/release-readiness.md",
+      "sha256": "893f954865c4bf2482d2a5e92855c21a296fe2f7996f9894cf6374a8d2fe6b15"
+    },
+    {
+      "path": "over/references/reliability-audit.md",
+      "sha256": "4598f59b18abb9cc61a2dc3a9cb923e098493d5855e896bbd9e94fc6769f2d13"
+    },
+    {
+      "path": "over/references/reporting.md",
+      "sha256": "138e105828f9ef84d6c644e30c40e2cfec2a4411e4dc6606db1012f81b6529dd"
+    },
+    {
+      "path": "over/references/requirements-audit.md",
+      "sha256": "7bd36dc729dda5e4b4509e9b9408de833ce96520bc3ca8d4683950ede5ba2b42"
+    },
+    {
+      "path": "over/references/scoring-system.md",
+      "sha256": "4c86e3064372d8dd59704703171e746be17b91d2b17a67df6b3b0c89eff11dac"
+    },
+    {
+      "path": "over/references/security-audit.md",
+      "sha256": "d13997d40da4ba2bd8ef82cc5cf1c3e1694641952716441931816c9cb29dc588"
+    },
+    {
+      "path": "over/references/testing-audit.md",
+      "sha256": "82aa8c50ccc41e5d1962bdf68f244d6d634172011bab17f7acb33f00b4d0519a"
+    },
+    {
+      "path": "over/references/ux-accessibility.md",
+      "sha256": "5ec331e036d373df72effdca0c3e3b91f978b3e8d60cd23405b4635781daddcf"
+    },
+    {
+      "path": "over/schemas/audit-report.schema.json",
+      "sha256": "dab0265794a5cfacdb3d786daca20a7e3e78878bce74359c45bfb7e6cbe8bd16"
+    },
+    {
+      "path": "over/schemas/finding.schema.json",
+      "sha256": "a84fd1bd1cf96cd9940a9f57319b1b39a06bbc937ed98baf9687debe21b791c5"
+    },
+    {
+      "path": "over/SKILL.md",
+      "sha256": "bb5ab01c96466be9cb772f6a1d89f2d1bd81c2acd3b70541328bd7fba466536c"
+    },
+    {
+      "path": "over/templates/audit-report.md",
+      "sha256": "b39f8e89621c0121aaa6346d392d109edfec09e54f4c7b3b99afe93de58443e9"
+    },
+    {
+      "path": "over/templates/finding-report.md",
+      "sha256": "5f014e211c27e00f6369dba96603ac5d02b1c5b842c2e7c3b934281819d2e2ed"
+    },
+    {
+      "path": "over/templates/remediation-report.md",
+      "sha256": "3eeffb876652263608c2094206cce8c00e3538948ba11e5fff1174d205e648fe"
+    }
+  ],
+  "snapshot_digest_verification": {
+    "a": "Recomputed SHA-256 of json.dumps(filename-to-file-SHA256 map, sort_keys=True), UTF-8. All 13 match.",
+    "b": "Recomputed SHA-256 of filename UTF-8 + NUL + raw file bytes + NUL for each file sorted by casefolded name. All 13 match.",
+    "canonical_comparison": "All 29 canonical fixture inputs exactly equal the corresponding repository files; two extra supplied prior-audit files are preserved separately."
+  },
+  "published_artifacts": [
+    {
+      "path": "candidate-a.redacted.json",
+      "sha256": "c32b19db925c482f7d26cf25db99f267a8a2be8d0ea0f8f758e58a77f8965859"
+    },
+    {
+      "path": "candidate-b.redacted.json",
+      "sha256": "ae49392c73c177a56d83b0278fae28ab155d9716b177bfa397eca52ea54ae697"
+    },
+    {
+      "path": "candidate-task.json",
+      "sha256": "11a439e4d6c6f69ba638ae9d0037a704de0e629babadd5b1634d66437c5006c4"
+    },
+    {
+      "path": "provided-prior-audit.json",
+      "sha256": "78f059a19e048bcaccd86a435a24397443801304bd769f79aefa7ae64ffaf07a"
+    },
+    {
+      "path": "adjudication.json",
+      "sha256": "70e81dc76a936df5bcf88fa0edd318a4f718193f5a9d0f4db341d5bd74a4b944"
+    },
+    {
+      "path": "extra-resolution.json",
+      "sha256": "324537a9228d4816e5be078012fce0477cb528b4dc6b3ad7155af7b076b67361"
+    },
+    {
+      "path": "reproduce.py",
+      "sha256": "1430646eeeaf82a45c490a810fd892bf7c0c8cfc4ade7fedcc0a53e622e9c27f"
+    }
+  ]
+}

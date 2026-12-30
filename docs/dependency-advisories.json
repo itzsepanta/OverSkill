@@ -1,6 +1,6 @@
 {
   "source": "https://api.osv.dev/v1/querybatch",
-  "checked_at": "2026-12-29T19:49:18.005352+00:00",
+  "checked_at": "2026-12-30T06:39:57.114191+00:00",
   "scope": "Eight pinned maintainer dependencies; advisory lookup only, not a proof of supply-chain safety. No project content sent.",
   "packages": [
     {

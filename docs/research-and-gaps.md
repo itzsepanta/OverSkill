@@ -20,7 +20,7 @@ There was no implementation, license, test suite, specification or unfinished so
 - [GitHub Copilot](https://docs.github.com/en/copilot/concepts/customizations/agent-skills) and [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) document native skills. IDE version and harness affect capabilities; VS Code extensions are not one homogeneous platform.
 - The requested Cursor documentation URL redirected to a differently branded documentation site. Its legacy paths are recorded in the matrix, but current Cursor-specific behavior remains unverified pending direct host/version evidence.
 
-See [compatibility matrix](../compatibility/README.md) for all target platforms, sources, discovery paths, restrictions and verification dates. Evidence was retrieved through the connected web search service and official pages; no host runtime was installed or invoked for compatibility testing.
+See [compatibility matrix](../compatibility/README.md) for all target platforms, sources, discovery paths, restrictions and verification dates. Documentation research used the connected web search service and official pages. Subsequent [native smoke attempts](host-smoke-tests.md) invoked Codex/OpenCode under normal settings; all remained blocked. The [preserved benchmark](../evals/benchmarks/final-validation/README.md) now has independent content adjudication, with canonical reporting and final-version runtime gaps retained.
 
 ## Gaps and architecture risks
 

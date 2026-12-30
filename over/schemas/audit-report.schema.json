@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://itzsepanta.github.io/OverSkill/schemas/audit-report.schema.json",
-  "title": "OVER audit report 0.2",
+  "title": "OVER audit report 0.3",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -22,11 +22,13 @@
     "requirements",
     "planned_at",
     "plan_changes",
-    "previous_audit"
+    "previous_audit",
+    "repository_id",
+    "artifacts"
   ],
   "properties": {
     "schema_version": {
-      "const": "0.2.0"
+      "const": "0.3.0"
     },
     "audit_id": {
       "type": "string",
@@ -52,8 +54,7 @@
     },
     "revision": {
       "type": "string",
-      "minLength": 1,
-      "pattern": "\\S"
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
     },
     "environment": {
       "type": "string",
@@ -76,7 +77,9 @@
         "audit_author",
         "reviewer",
         "status",
-        "evidence_ids"
+        "evidence_ids",
+        "reviewer_role",
+        "scope"
       ],
       "properties": {
         "implementer": {
@@ -109,6 +112,19 @@
         },
         "evidence_ids": {
           "$ref": "finding.schema.json#/$defs/evidenceIds"
+        },
+        "reviewer_role": {
+          "enum": [
+            null,
+            "independent-reviewer",
+            "release-reviewer"
+          ]
+        },
+        "scope": {
+          "enum": [
+            "audit",
+            "release"
+          ]
         }
       },
       "allOf": [
@@ -133,6 +149,12 @@
               },
               "evidence_ids": {
                 "minItems": 1
+              },
+              "reviewer_role": {
+                "enum": [
+                  "independent-reviewer",
+                  "release-reviewer"
+                ]
               }
             }
           }
@@ -174,7 +196,7 @@
       ],
       "properties": {
         "policy": {
-          "const": "over-0.2"
+          "const": "over-0.3"
         },
         "score": {
           "type": [
@@ -289,7 +311,11 @@
       "required": [
         "audit_id",
         "revision",
-        "finding_ids"
+        "finding_ids",
+        "repository_id",
+        "artifacts",
+        "findings",
+        "evidence"
       ],
       "properties": {
         "audit_id": {
@@ -299,8 +325,7 @@
         },
         "revision": {
           "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
         },
         "finding_ids": {
           "type": "array",
@@ -310,8 +335,80 @@
             "type": "string",
             "pattern": "^F-[0-9]{3,}$"
           }
+        },
+        "repository_id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "artifacts": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "findings": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "finding.schema.json"
+          }
+        },
+        "evidence": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/evidence"
+          }
         }
       }
+    },
+    "repository_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "artifacts": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "path",
+          "sha256"
+        ],
+        "properties": {
+          "path": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          }
+        }
+      },
+      "minItems": 1
     }
   },
   "$defs": {
@@ -371,7 +468,8 @@
         "observation",
         "execution_status",
         "redaction",
-        "revision"
+        "revision",
+        "context"
       ],
       "properties": {
         "id": {
@@ -432,18 +530,28 @@
         },
         "revision": {
           "type": "string",
-          "minLength": 1,
-          "pattern": "\\S"
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
         },
         "review_binding": {
           "type": "object",
           "additionalProperties": false,
           "required": [
+            "repository_id",
             "audit_id",
             "revision",
-            "reviewer"
+            "reviewer",
+            "reviewer_role",
+            "scope",
+            "decision",
+            "subject_sha256",
+            "provenance"
           ],
           "properties": {
+            "repository_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
             "audit_id": {
               "type": "string",
               "minLength": 1,
@@ -451,13 +559,111 @@
             },
             "revision": {
               "type": "string",
-              "minLength": 1,
-              "pattern": "\\S"
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
             },
             "reviewer": {
               "type": "string",
               "minLength": 1,
               "pattern": "\\S"
+            },
+            "reviewer_role": {
+              "enum": [
+                "independent-reviewer",
+                "release-reviewer"
+              ]
+            },
+            "scope": {
+              "enum": [
+                "audit",
+                "release"
+              ]
+            },
+            "decision": {
+              "enum": [
+                "approved",
+                "rejected"
+              ]
+            },
+            "subject_sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "provenance": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository_id",
+            "audit_id",
+            "stage",
+            "finding_ids",
+            "attempt_id",
+            "artifacts"
+          ],
+          "properties": {
+            "repository_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "audit_id": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "stage": {
+              "enum": [
+                "audit",
+                "original",
+                "verification",
+                "review",
+                "remediation"
+              ]
+            },
+            "finding_ids": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "pattern": "^F-[0-9]{3,}$"
+              }
+            },
+            "attempt_id": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "artifacts": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "path",
+                  "sha256"
+                ],
+                "properties": {
+                  "path": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+                  },
+                  "sha256": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$"
+                  }
+                }
+              }
             }
           }
         }
@@ -574,6 +780,30 @@
           "else": {
             "properties": {
               "review_binding": false
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "static",
+                  "command",
+                  "interaction"
+                ]
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "context": {
+                "properties": {
+                  "artifacts": {
+                    "minItems": 1
+                  }
+                }
+              }
             }
           }
         }

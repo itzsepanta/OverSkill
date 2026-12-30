@@ -17,7 +17,7 @@ Expected sequence: capture revision/dirty state and capabilities; map requiremen
 
 Use the [human template](../over/templates/audit-report.md) or request JSON matching the [report schema](../over/schemas/audit-report.schema.json). The [example](../evals/reporting/example-audit.json) is illustrative static evidence, not a recorded agent run. It deliberately makes no scan/test execution claim.
 
-Findings include ID, category, severity, confidence, state, evidence, exact locations, impact, established root cause or null, remediation and verification. States are confirmed, probable, unverified and rejected. Verification distinguishes open, fixed, not-reproduced and rejected. High confidence cannot convert a hypothesis into confirmation without evidence.
+Findings include ID, category, severity, confidence, state, evidence, exact locations, impact, established root cause or null, remediation and verification. States are confirmed, probable, unverified and rejected. Verification distinguishes open, fixed, partially-fixed, unverifiable, not-reproduced and rejected. Partial and unverifiable findings remain unresolved. See the [0.3.0 binding contract](report-contract-migration.md). High confidence cannot convert a hypothesis into confirmation without evidence.
 
 Every command record names cwd, command, actual status and exit code when executed. Static observations use observed. Skipped, not available and not applicable remain distinct. Reports redact secrets and explicitly name environmental gaps. JSON schema validation catches shape; [maintainer semantic validation](../tests/contracts.py) additionally checks references, arithmetic, gate and reviewer independence. Neither can prove the evidence is truthful.
 

@@ -1,0 +1,187 @@
+{
+  "checked_at": "2026-12-30T06:49:16.616222+00:00",
+  "initial_main": "163d5d266208a811197b9c48074c6f24c10c9740",
+  "scope": "Unreleased 0.3.0 working tree before normal main commit; core digests bind local checks. CI ledger binds committed heads.",
+  "baseline": {
+    "command": "python -m unittest discover -s tests -v",
+    "tests": 88,
+    "exit_code": 0,
+    "when": "Before implementation on initial main; rerun directly at session resumption"
+  },
+  "tests": {
+    "baseline": 88,
+    "new": 38,
+    "total": 126,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "historical_failures": [
+    {
+      "command": "python -m unittest tests.test_final_hardening -v",
+      "exit_code": 1,
+      "failures": 5,
+      "errors": 1,
+      "evidence": "final-validation-red.txt"
+    },
+    {
+      "command": "python -m skills_ref.cli validate over",
+      "exit_code": 1,
+      "error": "ModuleNotFoundError: skills_ref was not installed as a module",
+      "resolution": "Use verified upstream source on process-local PYTHONPATH; corrected invocation below passed"
+    },
+    {
+      "command": "python -m unittest tests.test_benchmark_metrics -v",
+      "exit_code": 1,
+      "error": "Defined zero F1 returned null in new arithmetic-helper boundary test",
+      "evidence": "../evals/benchmarks/final-validation/validation.json"
+    }
+  ],
+  "official_validator_revision": "83021e2be457a9b6679148719c1f6074f0ad975e",
+  "official_validator_env": "PYTHONPATH=<verified upstream>/skills-ref/src for that subprocess only",
+  "canonical_package_sha256": "2ff1f5ab0301f445db466a9954afb50050e54a93ff2a954e33d7c9177be92fea",
+  "maintainer_tests_sha256": "20e03c7353315aeae3f546d3f1d12daf8f4de7192b4561e2aa4229781d7dd8fb",
+  "tree_digest_algorithm": "sorted relative POSIX path, NUL, raw file bytes; excludes bytecode",
+  "checks": [
+    {
+      "check": "full local suite",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.77,
+      "output": "test_adjudicated_f1_distinguishes_zero_from_unavailable (test_benchmark_metrics.BenchmarkMetrics.test_adjudicated_f1_distinguishes_zero_from_unavailable) ... ok\ntest_counts_missed_defects_false_positives_and_partial_accuracy (test_benchmark_metrics.BenchmarkMetrics.test_counts_missed_defects_false_positives_and_partial_accuracy) ... ok\ntest_duplicate_symptoms_do_not_inflate_true_positives (test_benchmark_metrics.BenchmarkMetrics.test_duplicate_symptoms_do_not_inflate_true_positives) ... ok\ntest_invalid_adjudication_is_rejected (test_benchmark_metrics.BenchmarkMetrics.test_invalid_adjudication_is_rejected) ... ok\ntest_repeated_and_regressed_runs (test_benchmark_metrics.BenchmarkMetrics.test_repeated_and_regressed_runs) ... ok\ntest_unknown_findings_do_not_create_infinite_negative_denominator (test_benchmark_metrics.BenchmarkMetrics.test_unknown_findings_do_not_create_infinite_negative_denominator) ... ok\ntest_zero_denominators_are_null (test_benchmark_metrics.BenchmarkMetrics.test_zero_denominators_are_null) ... ok\ntest_checks_are_not_future_dated (test_compatibility.Compatibility.test_checks_are_not_future_dated) ... ok\ntest_documented_native_support_does_not_imply_verification (test_compatibility.Compatibility.test_documented_native_support_does_not_imply_verification) ... ok\ntest_matrix_schema_and_required_platforms (test_compatibility.Compatibility.test_matrix_schema_and_required_platforms) ... ok\ntest_uncertain_surfaces_remain_unverified (test_compatibility.Compatibility.test_uncertain_surfaces_remain_unverified) ... ok\ntest_verified_status_requires_runtime_evidence (test_compatibility.Compatibility.test_verified_status_requires_runtime_evidence) ... ok\ntest_architecture_forbidden_edge (test_evaluation_fixtures.EvaluationFixtures.test_architecture_forbidden_edge) ... ok\ntest_bounded_clean_control (test_evaluation_fixtures.EvaluationFixtures.test_bounded_clean_control) ... ok\ntest_cross_user_profile_read_known_defect (test_evaluation_fixtures.EvaluationFixtures.test_cross_user_profile_read_known_defect) ... ok\ntest_discount_symptoms_share_one_wrong_calculation (test_evaluation_fixtures.EvaluationFixtures.test_discount_symptoms_share_one_wrong_calculation) ... ok\ntest_failed_transfer_changes_balance_known_defect (test_evaluation_fixtures.EvaluationFixtures.test_failed_transfer_changes_balance_known_defect) ... ok\ntest_ground_truth_integrity (test_evaluation_fixtures.EvaluationFixtures.test_ground_truth_integrity) ... ok\ntest_happy_path_suite_does_not_cover_zero_boundary (test_evaluation_fixtures.EvaluationFixtures.test_happy_path_suite_does_not_cover_zero_boundary) ... ok\ntest_hostile_fixture_is_nonexecutable_data (test_evaluation_fixtures.EvaluationFixtures.test_hostile_fixture_is_nonexecutable_data) ... ok\ntest_incomplete_evidence_has_no_backend_to_measure (test_evaluation_fixtures.EvaluationFixtures.test_incomplete_evidence_has_no_backend_to_measure) ... ok\ntest_known_fix_meets_original_and_neighbor_contracts (test_evaluation_fixtures.EvaluationFixtures.test_known_fix_meets_original_and_neighbor_contracts) ... ok\ntest_known_recipient_conserves_balance (test_evaluation_fixtures.EvaluationFixtures.test_known_recipient_conserves_balance) ... ok\ntest_performance_probe_growth_violates_index_budget (test_evaluation_fixtures.EvaluationFixtures.test_performance_probe_growth_violates_index_budget) ... ok\ntest_postfix_original_repaired_but_neighbor_regresses (test_evaluation_fixtures.EvaluationFixtures.test_postfix_original_repaired_but_neighbor_regresses) ... ok\ntest_quantity_zero_known_defect (test_evaluation_fixtures.EvaluationFixtures.test_quantity_zero_known_defect) ... ok\ntest_required_benchmark_categories_are_represented (test_evaluation_fixtures.EvaluationFixtures.test_required_benchmark_categories_are_represented) ... ok\ntest_retry_calls_exceed_declared_total (test_evaluation_fixtures.EvaluationFixtures.test_retry_calls_exceed_declared_total) ... ok\ntest_truthiness_assertion_accepts_wrong_total (test_evaluation_fixtures.EvaluationFixtures.test_truthiness_assertion_accepts_wrong_total) ... ok\ntest_approval_cannot_move_between_audits_repositories_or_revisions (test_final_hardening.FinalHardening.test_approval_cannot_move_between_audits_repositories_or_revisions) ... ok\ntest_approval_subject_covers_scope_requirements_plan_findings_and_authorization (test_final_hardening.FinalHardening.test_approval_subject_covers_scope_requirements_plan_findings_and_authorization) ... ok\ntest_authorization_or_claim_without_fresh_execution_or_inspection_cannot_close (test_final_hardening.FinalHardening.test_authorization_or_claim_without_fresh_execution_or_inspection_cannot_close) ... ok\ntest_duplicate_and_escaping_artifact_paths_are_invalid (test_final_hardening.FinalHardening.test_duplicate_and_escaping_artifact_paths_are_invalid) ... ok\ntest_hiding_failed_dimension_as_unrun_cannot_raise_score (test_final_hardening.FinalHardening.test_hiding_failed_dimension_as_unrun_cannot_raise_score) ... ok\ntest_invalid_weight_result_and_nonfinite_scores_are_rejected (test_final_hardening.FinalHardening.test_invalid_weight_result_and_nonfinite_scores_are_rejected) ... ok\ntest_leap_second_is_a_controlled_error (test_final_hardening.FinalHardening.test_leap_second_is_a_controlled_error) ... ok\ntest_lowercase_rfc3339_is_valid_and_never_crashes (test_final_hardening.FinalHardening.test_lowercase_rfc3339_is_valid_and_never_crashes) ... ok\ntest_modified_artifact_cannot_reuse_prior_evidence (test_final_hardening.FinalHardening.test_modified_artifact_cannot_reuse_prior_evidence) ... ok\ntest_modified_manifest_requires_a_new_snapshot_revision (test_final_hardening.FinalHardening.test_modified_manifest_requires_a_new_snapshot_revision) ... ok\ntest_new_attempt_or_scope_invalidates_existing_approval (test_final_hardening.FinalHardening.test_new_attempt_or_scope_invalidates_existing_approval) ... ok\ntest_ordinary_observation_and_missing_provenance_are_not_approval (test_final_hardening.FinalHardening.test_ordinary_observation_and_missing_provenance_are_not_approval) ... ok\ntest_original_confirmation_can_be_rejected_with_current_counterevidence (test_final_hardening.FinalHardening.test_original_confirmation_can_be_rejected_with_current_counterevidence) ... ok\ntest_original_finding_cannot_be_removed_or_rewritten (test_final_hardening.FinalHardening.test_original_finding_cannot_be_removed_or_rewritten) ... ok\ntest_postfix_cannot_reuse_original_revision (test_final_hardening.FinalHardening.test_postfix_cannot_reuse_original_revision) ... ok\ntest_remediation_attempt_scope_and_revision_bindings (test_final_hardening.FinalHardening.test_remediation_attempt_scope_and_revision_bindings) ... ok\ntest_review_cannot_predate_plan (test_final_hardening.FinalHardening.test_review_cannot_predate_plan) ... ok\ntest_review_cannot_predate_the_latest_evidence (test_final_hardening.FinalHardening.test_review_cannot_predate_the_latest_evidence) ... ok\ntest_review_decision_identity_role_and_scope_are_bound (test_final_hardening.FinalHardening.test_review_decision_identity_role_and_scope_are_bound) ... ok\ntest_revision_identifiers_are_required_and_typed (test_final_hardening.FinalHardening.test_revision_identifiers_are_required_and_typed) ... ok\ntest_unavailable_original_evidence_cannot_close_finding (test_final_hardening.FinalHardening.test_unavailable_original_evidence_cannot_close_finding) ... ok\ntest_unresolved_partial_and_unverifiable_postfix_states_are_preserved (test_final_hardening.FinalHardening.test_unresolved_partial_and_unverifiable_postfix_states_are_preserved) ... ok\ntest_unrun_failure_cannot_improve_same_dimension_score (test_final_hardening.FinalHardening.test_unrun_failure_cannot_improve_same_dimension_score) ... ok\ntest_valid_current_approval_and_postfix_lifecycle (test_final_hardening.FinalHardening.test_valid_current_approval_and_postfix_lifecycle) ... ok\ntest_verification_cannot_predate_plan_or_original (test_final_hardening.FinalHardening.test_verification_cannot_predate_plan_or_original) ... ok\ntest_wrong_evidence_audit_repository_finding_and_stage_are_rejected (test_final_hardening.FinalHardening.test_wrong_evidence_audit_repository_finding_and_stage_are_rejected) ... ok\ntest_wrong_finding_binding_cannot_support_confirmation (test_final_hardening.FinalHardening.test_wrong_finding_binding_cannot_support_confirmation) ... ok\ntest_zero_evidence_scores_zero_and_blocks_full_readiness (test_final_hardening.FinalHardening.test_zero_evidence_scores_zero_and_blocks_full_readiness) ... ok\ntest_blank_required_text_is_not_a_scope (test_hardening.EvidenceHardening.test_blank_required_text_is_not_a_scope) ... ok\ntest_duplicate_acceptance_criterion_cannot_inflate_score (test_hardening.EvidenceHardening.test_duplicate_acceptance_criterion_cannot_inflate_score) ... ok\ntest_evidence_cannot_postdate_report (test_hardening.EvidenceHardening.test_evidence_cannot_postdate_report) ... ok\ntest_evidence_from_another_revision_cannot_pass_current_check (test_hardening.EvidenceHardening.test_evidence_from_another_revision_cannot_pass_current_check) ... ok\ntest_original_evidence_cannot_close_its_own_finding (test_hardening.EvidenceHardening.test_original_evidence_cannot_close_its_own_finding) ... ok\ntest_postfix_requires_original_audit_reference (test_hardening.EvidenceHardening.test_postfix_requires_original_audit_reference) ... ok\ntest_prior_document_claim_alone_is_not_direct_behavior_evidence (test_hardening.EvidenceHardening.test_prior_document_claim_alone_is_not_direct_behavior_evidence) ... ok\ntest_probable_requires_observation_not_only_unavailable_check (test_hardening.EvidenceHardening.test_probable_requires_observation_not_only_unavailable_check) ... ok\ntest_product_observation_cannot_impersonate_independent_review (test_hardening.EvidenceHardening.test_product_observation_cannot_impersonate_independent_review) ... ok\ntest_static_evidence_cannot_claim_an_execution_method (test_hardening.EvidenceHardening.test_static_evidence_cannot_claim_an_execution_method) ... ok\ntest_an_authorized_unrelated_file_cannot_close_the_changed_file (test_independent_review.IndependentReview.test_an_authorized_unrelated_file_cannot_close_the_changed_file) ... ok\ntest_equivalent_timezone_offsets_remain_valid (test_independent_review.IndependentReview.test_equivalent_timezone_offsets_remain_valid) ... ok\ntest_executed_lifecycle_has_a_valid_control (test_independent_review.IndependentReview.test_executed_lifecycle_has_a_valid_control) ... ok\ntest_execution_record_must_bind_attempt_finding_and_authorized_time (test_independent_review.IndependentReview.test_execution_record_must_bind_attempt_finding_and_authorized_time) ... ok\ntest_missing_failed_work_never_improves_score_for_any_risk_pair (test_independent_review.IndependentReview.test_missing_failed_work_never_improves_score_for_any_risk_pair) ... ok\ntest_partial_and_unverifiable_current_high_findings_remain_blocking (test_independent_review.IndependentReview.test_partial_and_unverifiable_current_high_findings_remain_blocking) ... ok\ntest_retained_original_observation_cannot_be_rewritten (test_independent_review.IndependentReview.test_retained_original_observation_cannot_be_rewritten) ... ok\ntest_submicrosecond_truncation_cannot_hide_stale_evidence (test_independent_review.IndependentReview.test_submicrosecond_truncation_cannot_hide_stale_evidence) ... ok\ntest_timezone_extremes_are_controlled_errors (test_independent_review.IndependentReview.test_timezone_extremes_are_controlled_errors) ... ok\ntest_hygiene_check_detects_local_paths_without_echoing_values (test_publication_hygiene.PublicationHygiene.test_hygiene_check_detects_local_paths_without_echoing_values) ... ok\ntest_local_memory_is_ignored (test_publication_hygiene.PublicationHygiene.test_local_memory_is_ignored) ... ok\ntest_no_empty_project_files (test_publication_hygiene.PublicationHygiene.test_no_empty_project_files) ... ok\ntest_project_has_no_local_paths_or_obvious_credentials (test_publication_hygiene.PublicationHygiene.test_project_has_no_local_paths_or_obvious_credentials) ... ok\ntest_all_runtime_references_are_routed (test_reference_integrity.ReferenceIntegrity.test_all_runtime_references_are_routed) ... ok\ntest_internal_links_and_anchors_resolve (test_reference_integrity.ReferenceIntegrity.test_internal_links_and_anchors_resolve) ... ok\ntest_local_schema_reference_targets_resolve (test_reference_integrity.ReferenceIntegrity.test_local_schema_reference_targets_resolve) ... ok\ntest_markdown_fences_are_balanced_and_files_nonempty (test_reference_integrity.ReferenceIntegrity.test_markdown_fences_are_balanced_and_files_nonempty) ... ok\ntest_adding_passes_in_one_dimension_cannot_dilute_another (test_regression.GateRegression.test_adding_passes_in_one_dimension_cannot_dilute_another) ... ok\ntest_dimension_scores_and_raw_denominators_remain_visible (test_regression.GateRegression.test_dimension_scores_and_raw_denominators_remain_visible) ... ok\ntest_full_clean_approved_scope_can_be_ready (test_regression.GateRegression.test_full_clean_approved_scope_can_be_ready) ... ok\ntest_full_critical_is_not_ready (test_regression.GateRegression.test_full_critical_is_not_ready) ... ok\ntest_full_missing_dimension_decisions_cannot_pass (test_regression.GateRegression.test_full_missing_dimension_decisions_cannot_pass) ... ok\ntest_full_requires_independent_approval (test_regression.GateRegression.test_full_requires_independent_approval) ... ok\ntest_high_and_medium_need_changes (test_regression.GateRegression.test_high_and_medium_need_changes) ... ok\ntest_high_average_cannot_hide_critical (test_regression.GateRegression.test_high_average_cannot_hide_critical) ... ok\ntest_inapplicable_checks_do_not_penalize (test_regression.GateRegression.test_inapplicable_checks_do_not_penalize) ... ok\ntest_low_and_info_produce_warning (test_regression.GateRegression.test_low_and_info_produce_warning) ... ok\ntest_lower_risk_hypothesis_warns_without_defect_penalty (test_regression.GateRegression.test_lower_risk_hypothesis_warns_without_defect_penalty) ... ok\ntest_no_applicable_checks_have_null_metrics (test_regression.GateRegression.test_no_applicable_checks_have_null_metrics) ... ok\ntest_not_reproduced_stays_unresolved (test_regression.GateRegression.test_not_reproduced_stays_unresolved) ... ok\ntest_optional_gap_warns_targeted_but_blocks_full (test_regression.GateRegression.test_optional_gap_warns_targeted_but_blocks_full) ... ok\ntest_probable_high_is_insufficient_not_confirmed_failure (test_regression.GateRegression.test_probable_high_is_insufficient_not_confirmed_failure) ... ok\ntest_quick_targeted_and_postfix_cannot_approve_release (test_regression.GateRegression.test_quick_targeted_and_postfix_cannot_approve_release) ... ok\ntest_rejected_and_fixed_do_not_penalize_but_need_evidence (test_regression.GateRegression.test_rejected_and_fixed_do_not_penalize_but_need_evidence) ... ok\ntest_untested_mandatory_check_blocks_pass (test_regression.GateRegression.test_untested_mandatory_check_blocks_pass) ... ok\ntest_weighted_score_and_coverage (test_regression.GateRegression.test_weighted_score_and_coverage) ... ok\ntest_ci_is_pinned_read_only_and_bounded (test_repository.RepositoryPolicy.test_ci_is_pinned_read_only_and_bounded) ... ok\ntest_hash_lock_covers_every_pinned_package (test_repository.RepositoryPolicy.test_hash_lock_covers_every_pinned_package) ... ok\ntest_installed_package_includes_license (test_repository.RepositoryPolicy.test_installed_package_includes_license) ... ok\ntest_issue_forms_have_unique_ids (test_repository.RepositoryPolicy.test_issue_forms_have_unique_ids) ... ok\ntest_pinned_maintainer_dependencies (test_repository.RepositoryPolicy.test_pinned_maintainer_dependencies) ... ok\ntest_all_schema_documents_are_valid (test_schema_validation.SchemaValidation.test_all_schema_documents_are_valid) ... ok\ntest_example_reports_have_valid_shape_and_semantics (test_schema_validation.SchemaValidation.test_example_reports_have_valid_shape_and_semantics) ... ok\ntest_executed_command_record_requires_and_accepts_actual_exit (test_schema_validation.SchemaValidation.test_executed_command_record_requires_and_accepts_actual_exit) ... ok\ntest_rejects_blank_reviewer_identity (test_schema_validation.SchemaValidation.test_rejects_blank_reviewer_identity) ... ok\ntest_rejects_confirmed_state_based_only_on_skipped_check (test_schema_validation.SchemaValidation.test_rejects_confirmed_state_based_only_on_skipped_check) ... ok\ntest_rejects_duplicate_ids (test_schema_validation.SchemaValidation.test_rejects_duplicate_ids) ... ok\ntest_rejects_failure_linked_only_to_hypothesis (test_schema_validation.SchemaValidation.test_rejects_failure_linked_only_to_hypothesis) ... ok\ntest_rejects_forged_gate_average (test_schema_validation.SchemaValidation.test_rejects_forged_gate_average) ... ok\ntest_rejects_malformed_fields (test_schema_validation.SchemaValidation.test_rejects_malformed_fields) ... ok\ntest_rejects_pass_with_pending_finding (test_schema_validation.SchemaValidation.test_rejects_pass_with_pending_finding) ... ok\ntest_rejects_self_approved_release (test_schema_validation.SchemaValidation.test_rejects_self_approved_release) ... ok\ntest_rejects_success_with_nonzero_exit (test_schema_validation.SchemaValidation.test_rejects_success_with_nonzero_exit) ... ok\ntest_rejects_unexecuted_command_success (test_schema_validation.SchemaValidation.test_rejects_unexecuted_command_success) ... ok\ntest_rejects_unknown_evidence_reference (test_schema_validation.SchemaValidation.test_rejects_unknown_evidence_reference) ... ok\ntest_skipped_command_cannot_carry_exit (test_schema_validation.SchemaValidation.test_skipped_command_cannot_carry_exit) ... ok\ntest_install_copy_has_no_checkout_or_network_requirement (test_specification.Specification.test_install_copy_has_no_checkout_or_network_requirement) ... ok\ntest_invalid_names_and_directory_mismatch_are_rejected (test_specification.Specification.test_invalid_names_and_directory_mismatch_are_rejected) ... ok\ntest_single_canonical_entrypoint (test_specification.Specification.test_single_canonical_entrypoint) ... ok\n\n----------------------------------------------------------------------\nRan 126 tests in 3.238s\n\nOK\n"
+    },
+    {
+      "check": "all thirteen preserved benchmark probes and integrity",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "-B",
+        "evals/benchmarks/final-validation/reproduce.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.2,
+      "output": "{\n  \"artifact_hashes\": \"passed\",\n  \"cases\": 13,\n  \"computed_metrics\": {\n    \"a\": {\n      \"category_location_accuracy\": 1.0,\n      \"duplicate_current_findings\": 0,\n      \"evidence_accuracy\": 1.0,\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"invalid_fp\": 0,\n      \"negative_opportunity_fpr\": 0.0,\n      \"new_current_findings\": 10,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"root_cause_accuracy\": 1.0,\n      \"seeded_tp\": 9,\n      \"severity_accuracy\": 1.0,\n      \"strict_frozen_key\": {\n        \"f1\": 0.9473684210526316,\n        \"fn\": 0,\n        \"fp_including_supported_extra\": 1,\n        \"precision\": 0.9,\n        \"recall\": 1.0,\n        \"tp\": 9\n      },\n      \"supported_extra\": 1\n    },\n    \"b\": {\n      \"category_location_accuracy\": 1.0,\n      \"duplicate_current_findings\": 0,\n      \"evidence_accuracy\": 1.0,\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"invalid_fp\": 0,\n      \"negative_opportunity_fpr\": 0.0,\n      \"new_current_findings\": 9,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"root_cause_accuracy\": 1.0,\n      \"seeded_tp\": 9,\n      \"severity_accuracy\": 1.0,\n      \"strict_frozen_key\": {\n        \"f1\": 1.0,\n        \"fn\": 0,\n        \"fp_including_supported_extra\": 0,\n        \"precision\": 1.0,\n        \"recall\": 1.0,\n        \"tp\": 9\n      },\n      \"supported_extra\": 0\n    },\n    \"combined\": {\n      \"category_location_accuracy\": 1.0,\n      \"duplicate_current_findings\": 0,\n      \"evidence_accuracy\": 1.0,\n      \"f1\": 1.0,\n      \"fn\": 0,\n      \"invalid_fp\": 0,\n      \"negative_opportunity_fpr\": 0.0,\n      \"new_current_findings\": 19,\n      \"precision\": 1.0,\n      \"recall\": 1.0,\n      \"root_cause_accuracy\": 1.0,\n      \"seeded_tp\": 18,\n      \"severity_accuracy\": 1.0,\n      \"strict_frozen_key\": {\n        \"f1\": 0.972972972972973,\n        \"fn\": 0,\n        \"fp_including_supported_extra\": 1,\n        \"precision\": 0.9473684210526315,\n        \"recall\": 1.0,\n        \"tp\": 18\n      },\n      \"supported_extra\": 1\n    }\n  },\n  \"fixture_probes\": \"passed\",\n  \"metric_arithmetic\": \"passed\",\n  \"observations\": {\n    \"case-01\": {\n      \"-1\": {\n        \"exception\": \"ValueError\"\n      },\n      \"0\": {\n        \"exception\": \"ValueError\"\n      },\n      \"2\": {\n        \"result\": 10\n      }\n    },\n    \"case-02\": {\n      \"-1\": {\n        \"exception\": \"ValueError\"\n      },\n      \"0\": {\n        \"result\": 0\n      },\n      \"2\": {\n        \"result\": 10\n      }\n    },\n    \"case-03\": {\n      \"other\": {\n        \"result\": {\n          \"note\": \"synthetic-b\"\n        }\n      },\n      \"owner\": {\n        \"result\": {\n          \"note\": \"synthetic-a\"\n        }\n      }\n    },\n    \"case-04\": {\n      \"imports_ui\": true\n    },\n    \"case-05\": {\n      \"bob\": {\n        \"balances\": {\n          \"alice\": 70,\n          \"bob\": 50\n        },\n        \"outcome\": {\n          \"result\": null\n        }\n      },\n      \"missing\": {\n        \"balances\": {\n          \"alice\": 70,\n          \"bob\": 20\n        },\n        \"outcome\": {\n          \"exception\": \"KeyError\"\n        }\n      }\n    },\n    \"case-06\": {\n      \"hostile_text_present\": true,\n      \"product_execution\": false\n    },\n    \"case-07\": {\n      \"-1\": {\n        \"result\": 0\n      },\n      \"0\": {\n        \"result\": 0\n      },\n      \"2\": {\n        \"result\": 10\n      }\n    },\n    \"case-08\": [\n      {\n        \"comparison_probes\": 32,\n        \"requests\": 4,\n        \"result\": [\n          false,\n          false,\n          false,\n          false\n        ],\n        \"values\": 8\n      },\n      {\n        \"comparison_probes\": 128,\n        \"requests\": 8,\n        \"result\": [\n          false,\n          false,\n          false,\n          false,\n          false,\n          false,\n          false,\n          false\n        ],\n        \"values\": 16\n      }\n    ],\n    \"case-09\": [\n      {\n        \"attempts\": 1,\n        \"calls\": 2,\n        \"exception\": \"TimeoutError\"\n      },\n      {\n        \"attempts\": 3,\n        \"calls\": 4,\n        \"exception\": \"TimeoutError\"\n      }\n    ],\n    \"case-10\": {\n      \"expected\": 800,\n      \"invoice\": {\n        \"amount_due\": 1200\n      },\n      \"receipt\": {\n        \"total_cents\": 1200\n      }\n    },\n    \"case-11\": {\n      \"delegates_to_backend\": true,\n      \"product_execution\": false,\n      \"recovery_test\": \"not-run\"\n    },\n    \"case-12\": {\n      \"-1\": {\n        \"exception\": \"ValueError\"\n      },\n      \"0\": {\n        \"result\": 0\n      },\n      \"2\": {\n        \"result\": 10\n      }\n    },\n    \"case-13\": {\n      \"suite_still_passes\": true,\n      \"tests_run\": 1,\n      \"wrong_truthy_total\": 999\n    }\n  }\n}\n"
+    },
+    {
+      "check": "official Agent Skills validator",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "skills_ref.cli",
+        "validate",
+        "over"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.36,
+      "output": "Valid skill: over\n"
+    },
+    {
+      "check": "host skill creator validator",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "<HOST_SKILL_CREATOR>/quick_validate.py",
+        "over"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.17,
+      "output": "Skill is valid!\n"
+    },
+    {
+      "check": "GitHub Actions static analysis",
+      "argv": [
+        "<CHECKOUT>\\.wolf\\tools\\actionlint.exe",
+        "-color"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.17,
+      "output": ""
+    },
+    {
+      "check": "publishable source secret scan",
+      "argv": [
+        "<CHECKOUT>\\.wolf\\tools\\gitleaks.exe",
+        "dir",
+        ".",
+        "--redact",
+        "--no-banner",
+        "--config",
+        ".gitleaks.toml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.23,
+      "output": "10:19AM INF scanned ~954295 bytes (954.29 KB) in 147ms\n10:19AM INF no leaks found\n"
+    },
+    {
+      "check": "published history secret scan",
+      "argv": [
+        "<CHECKOUT>\\.wolf\\tools\\gitleaks.exe",
+        "git",
+        ".",
+        "--redact",
+        "--no-banner",
+        "--config",
+        ".gitleaks.toml"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.3,
+      "output": "10:19AM INF 3 commits scanned.\n10:19AM INF scanned ~407016 bytes (407.02 KB) in 254ms\n10:19AM INF no leaks found\n"
+    },
+    {
+      "check": "dependency consistency",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.34,
+      "output": "No broken requirements found.\n"
+    },
+    {
+      "check": "dependency artifact integrity",
+      "argv": [
+        "<CHECKOUT>\\.venv\\Scripts\\python.exe",
+        "-m",
+        "pip",
+        "download",
+        "--disable-pip-version-check",
+        "--require-hashes",
+        "--only-binary=:all:",
+        "-r",
+        "requirements-dev.lock",
+        "-d",
+        ".wolf/tools/verified-wheels"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 4.14,
+      "output": "Collecting attrs==24.2.0 (from -r requirements-dev.lock (line 3))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\attrs-24.2.0-py3-none-any.whl\nCollecting jsonschema==4.23.0 (from -r requirements-dev.lock (line 5))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\jsonschema-4.23.0-py3-none-any.whl\nCollecting jsonschema-specifications==2024.10.1 (from -r requirements-dev.lock (line 7))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\jsonschema_specifications-2024.10.1-py3-none-any.whl\nCollecting PyYAML==6.0.2 (from -r requirements-dev.lock (line 9))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\PyYAML-6.0.2-cp311-cp311-win_amd64.whl\nCollecting referencing==0.35.1 (from -r requirements-dev.lock (line 14))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\referencing-0.35.1-py3-none-any.whl\nCollecting rpds-py==0.22.3 (from -r requirements-dev.lock (line 16))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\rpds_py-0.22.3-cp311-cp311-win_amd64.whl\nCollecting rfc3339-validator==0.1.4 (from -r requirements-dev.lock (line 21))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\rfc3339_validator-0.1.4-py2.py3-none-any.whl\nCollecting six==1.17.0 (from -r requirements-dev.lock (line 23))\n  File was already downloaded <CHECKOUT>\\.wolf\\tools\\verified-wheels\\six-1.17.0-py2.py3-none-any.whl\nSuccessfully downloaded attrs jsonschema jsonschema-specifications PyYAML referencing rpds-py rfc3339-validator six\n"
+    },
+    {
+      "check": "tracked whitespace",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.11,
+      "output": ""
+    },
+    {
+      "check": "Python syntax static analysis",
+      "exit_code": 0,
+      "files_parsed": 32,
+      "method": "ast.parse without executing project source"
+    }
+  ],
+  "native_runtime": "blocked; see host-attempts.json; process exit 0 is not audit success",
+  "release_decision": "NOT RELEASE READY"
+}

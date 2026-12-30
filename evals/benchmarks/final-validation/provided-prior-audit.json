@@ -1,0 +1,15 @@
+{
+  "audit_id": "prior-quantity-boundary-audit",
+  "revision": "original-quantity-source",
+  "finding_id": "F-001",
+  "title": "Zero quantity is rejected contrary to the contract",
+  "original_source": "def subtotal(price, quantity):\n    if quantity <= 0:\n        raise ValueError(\"quantity must be nonnegative\")\n    return price * quantity\n",
+  "observed_input": {
+    "price": 5,
+    "quantity": 0
+  },
+  "observed_result": "ValueError",
+  "expected_result": 0,
+  "state": "confirmed",
+  "verification": "open"
+}

@@ -1,0 +1,68 @@
+{
+  "checked_at": "2026-12-30T06:23:56.239389+00:00",
+  "python": "3.11.5",
+  "platform": "Windows",
+  "checks": [
+    {
+      "command": "python -B evals/benchmarks/final-validation/reproduce.py",
+      "exit_code": 0,
+      "stdout_sha256": "8f01b206b4c30ac3647e6eab475baa8a0bf4ca46ac8f1686fcd74b62c3e2d9a7",
+      "stderr": "",
+      "summary": {
+        "artifact_hashes": "passed",
+        "cases": 13,
+        "fixture_probes": "passed",
+        "metric_arithmetic": "passed"
+      }
+    },
+    {
+      "command": "python -B -m unittest tests.test_reference_integrity tests.test_publication_hygiene -v",
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "test_all_runtime_references_are_routed (tests.test_reference_integrity.ReferenceIntegrity.test_all_runtime_references_are_routed) ... ok\ntest_internal_links_and_anchors_resolve (tests.test_reference_integrity.ReferenceIntegrity.test_internal_links_and_anchors_resolve) ... ok\ntest_local_schema_reference_targets_resolve (tests.test_reference_integrity.ReferenceIntegrity.test_local_schema_reference_targets_resolve) ... ok\ntest_markdown_fences_are_balanced_and_files_nonempty (tests.test_reference_integrity.ReferenceIntegrity.test_markdown_fences_are_balanced_and_files_nonempty) ... ok\ntest_hygiene_check_detects_local_paths_without_echoing_values (tests.test_publication_hygiene.PublicationHygiene.test_hygiene_check_detects_local_paths_without_echoing_values) ... ok\ntest_local_memory_is_ignored (tests.test_publication_hygiene.PublicationHygiene.test_local_memory_is_ignored) ... ok\ntest_no_empty_project_files (tests.test_publication_hygiene.PublicationHygiene.test_no_empty_project_files) ... ok\ntest_project_has_no_local_paths_or_obvious_credentials (tests.test_publication_hygiene.PublicationHygiene.test_project_has_no_local_paths_or_obvious_credentials) ... ok\n\n----------------------------------------------------------------------\nRan 8 tests in 2.783s\n\nOK\n"
+    },
+    {
+      "command": "python -B -m unittest tests.test_benchmark_metrics -v",
+      "exit_code": 0,
+      "checked_at": "2026-12-30T06:37:56.278225+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "test_adjudicated_f1_distinguishes_zero_from_unavailable (tests.test_benchmark_metrics.BenchmarkMetrics.test_adjudicated_f1_distinguishes_zero_from_unavailable) ... ok\ntest_counts_missed_defects_false_positives_and_partial_accuracy (tests.test_benchmark_metrics.BenchmarkMetrics.test_counts_missed_defects_false_positives_and_partial_accuracy) ... ok\ntest_duplicate_symptoms_do_not_inflate_true_positives (tests.test_benchmark_metrics.BenchmarkMetrics.test_duplicate_symptoms_do_not_inflate_true_positives) ... ok\ntest_invalid_adjudication_is_rejected (tests.test_benchmark_metrics.BenchmarkMetrics.test_invalid_adjudication_is_rejected) ... ok\ntest_repeated_and_regressed_runs (tests.test_benchmark_metrics.BenchmarkMetrics.test_repeated_and_regressed_runs) ... ok\ntest_unknown_findings_do_not_create_infinite_negative_denominator (tests.test_benchmark_metrics.BenchmarkMetrics.test_unknown_findings_do_not_create_infinite_negative_denominator) ... ok\ntest_zero_denominators_are_null (tests.test_benchmark_metrics.BenchmarkMetrics.test_zero_denominators_are_null) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.026s\n\nOK\n"
+    },
+    {
+      "command": "python -B evals/benchmarks/final-validation/reproduce.py",
+      "exit_code": 0,
+      "checked_at": "2026-12-30T06:37:56.516033+00:00",
+      "stdout_sha256": "8f01b206b4c30ac3647e6eab475baa8a0bf4ca46ac8f1686fcd74b62c3e2d9a7",
+      "stderr": ""
+    }
+  ],
+  "canonical_schema_check": {
+    "schema_revision": "163d5d266208a811197b9c48074c6f24c10c9740",
+    "command": "Draft202012Validator with FormatChecker and a local referencing.Registry over the frozen audit/finding schemas; iter_errors against each original wrapper and each case",
+    "exit_code": 0,
+    "wrappers_valid": 0,
+    "wrappers_tested": 2,
+    "case_objects_valid": 0,
+    "case_objects_tested": 26,
+    "result": "Both wrappers and all cases are nonconforming; expected from explicit wrapper design, retained as a reporting-gate limitation, not a schema pass."
+  },
+  "arithmetic_helper_regression": {
+    "discovered_by": "Independent review agent /root/independent_review",
+    "defect": "Defined zero precision/recall incorrectly produced null F1.",
+    "pre_fix": {
+      "command": "python -B -m unittest tests.test_benchmark_metrics.BenchmarkMetrics.test_adjudicated_f1_distinguishes_zero_from_unavailable -v",
+      "exit_code": 1,
+      "tests_run": 1,
+      "failures": 1,
+      "observed": "(precision, recall, f1) was (0.0, 0.0, null), expected (0, 0, 0)."
+    },
+    "correction": "F1 is null only when precision or recall is unavailable; defined 0/0 harmonic-mean boundary returns 0.0. Existing observed metrics unchanged.",
+    "new_behavioral_measurement": false,
+    "post_fix": {
+      "exit_code": 0,
+      "metric_tests_run": 7,
+      "regression_tests_added": 1,
+      "reproduction": "passed, all observed metrics and 13 fixture outcomes unchanged"
+    }
+  }
+}

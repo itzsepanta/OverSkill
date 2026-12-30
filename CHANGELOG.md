@@ -1,6 +1,14 @@
 # Changelog
 
-## Unreleased — 0.2.0 foundation
+## Unreleased — 0.3.0 final hardening
+
+- Bind approval decisions to complete subjects, reviewer roles/scopes and current chronology; document unauthenticated provenance limits.
+- Bind evidence to repository/audit/finding/stage/attempt/artifact contexts and immutable revisions; retain exact original records through post-fix inspection/execution verification.
+- Prevent missing applicable evidence from increasing scores; preserve partial/unverifiable findings and return controlled RFC3339 precision/range errors.
+- Independently adjudicate both preserved thirteen-fixture 0.2.0 runs without modifying expected ground truth; retain canonical reporting and blocked native-runtime failures.
+- Develop exclusively on existing main, with no new branches or worktrees. Release approval remains withheld.
+
+## Historical unreleased 0.2.0 foundation
 
 - Hardened report revision/chronology, post-fix baseline and independent-review bindings; migrated the unreleased contract to 0.2.0.
 - Balanced aggregate scores across dimensions and reject duplicate acceptance criteria.
@@ -16,4 +24,4 @@
 - Added deterministic synthetic fixtures, negative controls, evaluation protocol and repository CI definitions.
 - Added architecture, installation, usage, contribution and security documentation.
 
-No release has been published. Runtime compatibility, independent behavioral evaluation and cross-agent benchmarks remain pending.
+No release has been published. Preserved 0.2.0 runs have independent content adjudication; canonical 0.3.0 behavioral validation, native runtime acceptance and required independent release approval remain pending.

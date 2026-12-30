@@ -3,7 +3,7 @@
 import copy
 import unittest
 
-from tests.contracts import DIMENSIONS, expected_summary, report_errors
+from tests.contracts import DIMENSIONS, ROOT, approval_binding, expected_summary, read_json, report_errors
 from tests.test_schema_validation import example
 
 
@@ -11,14 +11,10 @@ def clean(mode="targeted", approved=True):
     report = example()
     report["mode"] = mode
     report["findings"] = []
+    report["evidence"][0]["context"]["finding_ids"] = []
     report["checkpoints"][0].update(result="pass", finding_ids=[])
     if approved:
-        report["independence"].update(status="approved", reviewer="independent-reviewer",
-                                       evidence_ids=["E-900"])
-        review = copy.deepcopy(report["evidence"][0])
-        review.update(id="E-900", kind="review", review_binding={"audit_id": report["audit_id"],
-                      "revision": report["revision"], "reviewer": "independent-reviewer"})
-        report["evidence"].append(review)
+        approve(report)
     if mode == "full":
         existing = {c["dimension"] for c in report["checkpoints"]}
         for index, dimension in enumerate(sorted(DIMENSIONS - existing), start=3):
@@ -26,7 +22,22 @@ def clean(mode="targeted", approved=True):
             checkpoint.update(id=f"C-{index:03}", dimension=dimension,
                               rationale="Synthetic gate unit case: dimension explicitly excluded.")
             report["checkpoints"].append(checkpoint)
+        if approved:
+            approve(report)
     return report
+
+
+def approve(report):
+    """Create a fresh synthetic decision after the subject is finalized."""
+    report["evidence"] = [e for e in report["evidence"] if e["kind"] != "review"]
+    report["independence"].update(status="approved", reviewer="independent-reviewer",
+        reviewer_role="release-reviewer" if report["mode"] == "full" else "independent-reviewer",
+        scope="release" if report["mode"] == "full" else "audit", evidence_ids=["E-900"])
+    review = copy.deepcopy(report["evidence"][-1])
+    review.update(id="E-900", kind="review", execution_status="observed",
+                  review_binding={**approval_binding(report), "provenance": "Synthetic unit decision, no identity authentication"})
+    review["context"].update(stage="review", audit_id=report["audit_id"], finding_ids=[], attempt_id=None)
+    report["evidence"].append(review)
 
 
 class GateRegression(unittest.TestCase):
@@ -68,7 +79,7 @@ class GateRegression(unittest.TestCase):
         report = clean()
         report["checkpoints"][0]["result"] = "not-run"
         summary = expected_summary(report)
-        self.assertIsNone(summary["score"])
+        self.assertEqual(summary["score"], 0)
         self.assertEqual(summary["coverage"], 0)
         self.assert_gate(report, "INSUFFICIENT EVIDENCE")
 
@@ -94,7 +105,7 @@ class GateRegression(unittest.TestCase):
         report["checkpoints"] += [failed, pending]
         report["findings"] = example()["findings"]
         summary = expected_summary(report)
-        self.assertEqual(summary["score"], 71.43)
+        self.assertEqual(summary["score"], 62.5)
         self.assertEqual(summary["coverage"], 0.88)
 
     def test_dimension_scores_and_raw_denominators_remain_visible(self):
@@ -157,15 +168,19 @@ class GateRegression(unittest.TestCase):
     def test_rejected_and_fixed_do_not_penalize_but_need_evidence(self):
         for status in ("fixed", "rejected"):
             with self.subTest(status=status):
-                report = clean()
-                finding = example()["findings"][0]
-                verification = copy.deepcopy(report["evidence"][0])
-                verification.update(id="E-002", observation="Illustrative new counterevidence/reproduction for the unit case.")
-                report["evidence"].append(verification)
-                finding["verification"].update(status=status, evidence_ids=["E-002"])
-                if status == "rejected":
+                if status == "fixed":
+                    report = read_json(ROOT / "evals/reporting/example-postfix.json")
+                else:
+                    report = example()
+                    finding = report["findings"][0]
+                    verification = copy.deepcopy(report["evidence"][0])
+                    verification.update(id="E-002", observation="Illustrative new decisive counterevidence for the unit case.")
+                    verification["context"]["stage"] = "verification"
+                    report["evidence"].append(verification)
+                    finding["verification"].update(status=status, evidence_ids=["E-002"])
                     finding["state"] = "rejected"
-                report["findings"] = [finding]
+                    report["checkpoints"][0].update(result="pass", finding_ids=[])
+                approve(report)
                 report["summary"] = expected_summary(report)
                 self.assert_gate(report, "PASS")
                 self.assertEqual(report_errors(report), [])

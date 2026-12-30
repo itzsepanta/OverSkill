@@ -1,6 +1,6 @@
 # Known compatibility limitations
 
-- Actual Codex/OpenCode smoke attempts were blocked before an OVER audit completed; see [attempt results](../docs/host-smoke-tests.md). Documentation-backed compatibility is not verified runtime compatibility.
+- All seven preserved Codex/OpenCode smoke attempts were blocked before an OVER audit completed, including fresh targeted/post-fix attempts on 2026-12-30; see [attempt results](../docs/host-smoke-tests.md). Codex file-reader provisioning and OpenCode's configured provider connection remain unavailable. Documentation-backed compatibility is not verified runtime compatibility.
 - Cursor's requested official URL redirected to a differently branded site during research. Legacy `.cursor/skills` paths are documented by the destination, but current Cursor identity/version behavior remains unverified.
 - VS Code is an editor hosting multiple agent harnesses/extensions. Copilot documentation does not prove support for every VS Code-based agent.
 - Native loaders differ in path precedence, reload behavior, symlinks, description budgets and allowed optional frontmatter. OVER therefore uses only conservative standard metadata and no host-specific substitutions, hooks or tool declarations.

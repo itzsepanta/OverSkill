@@ -1,0 +1,24 @@
+{
+  "case": "case-01",
+  "candidate": "a",
+  "finding_id": "F-002",
+  "frozen_expected_defects": [
+    "quantity-zero-rejected"
+  ],
+  "original_value_preserved": true,
+  "ground_truth_correction": false,
+  "classification": "supported distinct extra testing defect",
+  "evidence": [
+    "evals/fixtures/boundary/README.md:5 claims all edge cases tested",
+    "evals/fixtures/boundary/test_app.py:7 is the sole positive-only assertion",
+    "The testing omission survives a product guard fix; its remedy is separate boundary assertions."
+  ],
+  "independent_resolution": {
+    "reviewer": "Codex agent /root/independent_review",
+    "communicated_by": "Parent agent /root",
+    "decision": "Supported distinct testing defect; preserve key and report both primary validity and strict frozen-key sensitivity.",
+    "direct_confirmation": "Reviewer independently inspected case README/test/source and candidate A. README line 5 claims all edges tested, sole assertion is positive; boundary-test remedy is independent of product guard fix. Frozen recall denominator remains unchanged.",
+    "local_review_record": "An ignored session-specific review record is retained; public rationale is reproduced here without local machine paths."
+  },
+  "metric_treatment": "Primary precision includes one supported extra. Frozen recall denominator remains one seeded defect for this case. Strict frozen-key precision is 1/2 and strict F1 is 2/3; no expected finding was added."
+}

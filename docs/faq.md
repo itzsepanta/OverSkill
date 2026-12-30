@@ -6,7 +6,7 @@ OVER is an Agent Skill loaded by your coding agent. The host performs the audit.
 
 ## Is every listed platform verified?
 
-No. The [matrix](../compatibility/README.md) separates documentation-backed compatibility from actual runtime verification. No OVER runtime smoke test has run yet. Some platforms remain unverified.
+No. The [matrix](../compatibility/README.md) separates documentation-backed compatibility from actual runtime verification. Seven [native smoke attempts](host-smoke-tests.md) were blocked before a completed audit. Zero platforms are runtime Verified; documentation-backed support remains distinct from runtime acceptance.
 
 ## Does a valid report mean the audit is correct?
 

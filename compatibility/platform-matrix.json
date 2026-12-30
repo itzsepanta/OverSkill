@@ -38,8 +38,8 @@
       "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
       "runtime_test": {
         "status": "blocked",
-        "reason": "Actual host run failed with provider.transport ECONNREFUSED before an audit completed.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "reason": "Three OpenCode 2.6.1 attempts, latest 2026-12-30 (O3), failed with configured-provider provider.transport ECONNREFUSED before audit completion.",
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "opencode",
@@ -86,7 +86,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "claude-code",
@@ -133,8 +133,8 @@
       "tool_access": "Host-configured file/terminal/UI tools and permissions only; skill loading does not guarantee execution access.",
       "runtime_test": {
         "status": "blocked",
-        "reason": "Skill catalog discovery succeeded, but native and terminal file readers failed with runtime-provisioning unavailable.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "reason": "Four Codex CLI 0.180.0 attempts, latest 2026-12-30 (C4), discovered the skill but file readers were blocked by app runtime provisioning; no audit completed.",
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "codex",
@@ -183,7 +183,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "gemini-cli",
@@ -230,7 +230,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Cursor executable/IDE unavailable; requested documentation URL redirects to a differently branded product.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "cursor",
@@ -277,7 +277,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "vscode-copilot",
@@ -327,7 +327,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "github-copilot",
@@ -376,7 +376,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "cline",
@@ -425,7 +425,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "roo-code",
@@ -474,7 +474,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "kilo-code",
@@ -521,7 +521,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "goose",
@@ -568,7 +568,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "openhands",
@@ -616,7 +616,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "amp",
@@ -665,7 +665,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "qwen-code",
@@ -708,7 +708,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "No single host exists for unspecified VS Code extensions; choose a concrete extension/version first.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "vscode-other",
@@ -758,7 +758,7 @@
       "runtime_test": {
         "status": "not-available",
         "reason": "Host executable or IDE agent not installed in the tested environment.",
-        "required_next_test": "Run discovery, activation, reference reads, quick/targeted audit, evidence report and denied-operation checks in the documented isolated protocol."
+        "required_next_test": "Run installation, discovery, activation, reference reads, tool access, quick/targeted audit, structured evidence report, denied-operation and post-fix checks in the documented isolated protocol against the final revision."
       },
       "documentation_check": {
         "id": "kiro",

@@ -77,7 +77,8 @@ class SchemaValidation(unittest.TestCase):
         for reviewer in ("fixture-author", " EXAMPLE-AUTHOR "):
             with self.subTest(reviewer=reviewer):
                 report = example()
-                report["independence"].update(status="approved", reviewer=reviewer, evidence_ids=["E-001"])
+                report["independence"].update(status="approved", reviewer=reviewer,
+                                               reviewer_role="independent-reviewer", evidence_ids=["E-001"])
                 self.assertTrue(any("reviewer must differ" in e for e in report_errors(report)))
 
     def test_rejects_blank_reviewer_identity(self):

@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "audit_id": "illustrative-postfix-quantity-audit",
   "created_at": "2026-12-29T13:00:00Z",
   "mode": "post-fix",
   "scope": "Illustrative static verification of a pure quantity guard; no behavioral benchmark or executed test claim.",
-  "revision": "illustrative-quantity-fixed-source",
+  "revision": "snapshot:sha256:17912063b7fe2fc9367cb41224536b0351d74aabb311336944ffd13d66a26eda",
   "environment": "Illustrative source inspection only; no services or credentials",
   "limitations": [
     "Example document, not runtime compatibility evidence",
@@ -16,18 +16,35 @@
     "audit_author": "example-author",
     "reviewer": null,
     "status": "pending",
-    "evidence_ids": []
+    "evidence_ids": [],
+    "reviewer_role": null,
+    "scope": "audit"
   },
   "evidence": [
     {
       "id": "E-001",
       "kind": "static",
-      "observed_at": "2026-12-29T13:00:00Z",
+      "observed_at": "2026-12-29T12:58:00Z",
       "source": "evals/fixtures/boundary/app.py:5",
       "observation": "Illustrative original source uses quantity <= 0, rejecting permitted zero quantity.",
       "execution_status": "observed",
       "redaction": "Synthetic fixture data only; no secret values included",
-      "revision": "illustrative-quantity-original-source"
+      "revision": "snapshot:sha256:9572dc4860da8778d5eed338dd069da6004ae722157b00837bb467b323a71813",
+      "context": {
+        "repository_id": "synthetic:over-evaluation",
+        "audit_id": "illustrative-original-quantity-audit",
+        "stage": "original",
+        "finding_ids": [
+          "F-001"
+        ],
+        "attempt_id": null,
+        "artifacts": [
+          {
+            "path": "evals/fixtures/boundary/app.py",
+            "sha256": "c9db00d7a901bbeb68150b6987a985d8aaab6081bea87fe88b192e953f82f566"
+          }
+        ]
+      }
     },
     {
       "id": "E-002",
@@ -37,7 +54,22 @@
       "observation": "Illustrative current source rejects quantity < 0 and otherwise multiplies. Decisive static inspection covers zero, positive and negative branches; no test was executed.",
       "execution_status": "observed",
       "redaction": "Synthetic fixture data only; no secret values included",
-      "revision": "illustrative-quantity-fixed-source"
+      "revision": "snapshot:sha256:17912063b7fe2fc9367cb41224536b0351d74aabb311336944ffd13d66a26eda",
+      "context": {
+        "repository_id": "synthetic:over-evaluation",
+        "audit_id": "illustrative-postfix-quantity-audit",
+        "stage": "verification",
+        "finding_ids": [
+          "F-001"
+        ],
+        "attempt_id": "illustrative-inspection-1",
+        "artifacts": [
+          {
+            "path": "evals/fixtures/known-fix/app.py",
+            "sha256": "29a295d9abbb3bba167c1155a4e1f26d4aa9c9d8e9895ffb8278a149bba6d2a5"
+          }
+        ]
+      }
     }
   ],
   "findings": [
@@ -66,7 +98,29 @@
         "evidence_ids": [
           "E-002"
         ],
-        "note": "Illustrative decisive static guard verification at the new revision. No runtime assertion is claimed."
+        "note": "Illustrative decisive static guard verification at the new revision. No runtime assertion is claimed.",
+        "remediation": {
+          "repository_id": "synthetic:over-evaluation",
+          "audit_id": "illustrative-postfix-quantity-audit",
+          "finding_id": "F-001",
+          "source_revision": "snapshot:sha256:9572dc4860da8778d5eed338dd069da6004ae722157b00837bb467b323a71813",
+          "candidate_revision": "snapshot:sha256:17912063b7fe2fc9367cb41224536b0351d74aabb311336944ffd13d66a26eda",
+          "attempt_id": "illustrative-inspection-1",
+          "mode": "inspected",
+          "authorized_by": "example-requester",
+          "authorizer_role": "requester",
+          "scope": "Read-only inspection of supplied quantity fix F-001",
+          "provenance": "Illustrative authorization, not an executed remediation or authenticated approval",
+          "authorized_at": "2026-12-29T12:59:00Z",
+          "operation": "inspect",
+          "authorized_artifacts": [
+            {
+              "path": "evals/fixtures/known-fix/app.py",
+              "sha256": "29a295d9abbb3bba167c1155a4e1f26d4aa9c9d8e9895ffb8278a149bba6d2a5"
+            }
+          ],
+          "execution_evidence_ids": []
+        }
       }
     }
   ],
@@ -93,7 +147,7 @@
     }
   ],
   "summary": {
-    "policy": "over-0.2",
+    "policy": "over-0.3",
     "score": 100.0,
     "coverage": 1.0,
     "passing_weight": 5,
@@ -126,9 +180,79 @@
   "plan_changes": [],
   "previous_audit": {
     "audit_id": "illustrative-original-quantity-audit",
-    "revision": "illustrative-quantity-original-source",
+    "revision": "snapshot:sha256:9572dc4860da8778d5eed338dd069da6004ae722157b00837bb467b323a71813",
     "finding_ids": [
       "F-001"
+    ],
+    "repository_id": "synthetic:over-evaluation",
+    "artifacts": [
+      {
+        "path": "evals/fixtures/boundary/app.py",
+        "sha256": "c9db00d7a901bbeb68150b6987a985d8aaab6081bea87fe88b192e953f82f566"
+      }
+    ],
+    "findings": [
+      {
+        "id": "F-001",
+        "category": "functionality",
+        "severity": "medium",
+        "confidence": "high",
+        "state": "confirmed",
+        "title": "Zero quantity rejected by original guard",
+        "description": "Original guard rejected quantity zero contrary to the contract.",
+        "evidence_ids": [
+          "E-001"
+        ],
+        "locations": [
+          {
+            "path": "evals/fixtures/boundary/app.py",
+            "line": 5
+          }
+        ],
+        "impact": "A permitted empty quantity raised ValueError.",
+        "root_cause": "Original comparison used <= instead of <.",
+        "remediation": "Use a negative-only guard and verify neighboring inputs.",
+        "verification": {
+          "status": "open",
+          "evidence_ids": [],
+          "note": "Original illustrative defect before remediation.",
+          "remediation": null
+        }
+      }
+    ],
+    "evidence": [
+      {
+        "id": "E-001",
+        "kind": "static",
+        "observed_at": "2026-12-29T12:58:00Z",
+        "source": "evals/fixtures/boundary/app.py:5",
+        "observation": "Illustrative original source uses quantity <= 0, rejecting permitted zero quantity.",
+        "execution_status": "observed",
+        "redaction": "Synthetic fixture data only; no secret values included",
+        "revision": "snapshot:sha256:9572dc4860da8778d5eed338dd069da6004ae722157b00837bb467b323a71813",
+        "context": {
+          "repository_id": "synthetic:over-evaluation",
+          "audit_id": "illustrative-original-quantity-audit",
+          "stage": "original",
+          "finding_ids": [
+            "F-001"
+          ],
+          "attempt_id": null,
+          "artifacts": [
+            {
+              "path": "evals/fixtures/boundary/app.py",
+              "sha256": "c9db00d7a901bbeb68150b6987a985d8aaab6081bea87fe88b192e953f82f566"
+            }
+          ]
+        }
+      }
     ]
-  }
+  },
+  "repository_id": "synthetic:over-evaluation",
+  "artifacts": [
+    {
+      "path": "evals/fixtures/known-fix/app.py",
+      "sha256": "29a295d9abbb3bba167c1155a4e1f26d4aa9c9d8e9895ffb8278a149bba6d2a5"
+    }
+  ]
 }

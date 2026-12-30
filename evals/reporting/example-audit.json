@@ -1,10 +1,10 @@
 {
-  "schema_version": "0.2.0",
+  "schema_version": "0.3.0",
   "audit_id": "illustrative-static-profile-audit",
   "created_at": "2026-12-29T13:00:00Z",
   "mode": "targeted",
   "scope": "Illustrative static-only report for the synthetic private-profile boundary; not a recorded behavioral benchmark run.",
-  "revision": "Synthetic fixture source shipped with OVER 0.1.0; no execution claim",
+  "revision": "snapshot:sha256:90f5e90fdae0de0c6679cd7227d85faf85f684a9fde407c866189c1e18d2be1d",
   "environment": "Illustrative source inspection only; no services or credentials",
   "limitations": [
     "Example document, not runtime compatibility evidence",
@@ -16,7 +16,9 @@
     "audit_author": "example-author",
     "reviewer": null,
     "status": "pending",
-    "evidence_ids": []
+    "evidence_ids": [],
+    "reviewer_role": null,
+    "scope": "audit"
   },
   "evidence": [
     {
@@ -27,7 +29,22 @@
       "observation": "The contract restricts reads to the authenticated actor. get_profile returns the selected profile without checking actor against target; no guard exists inside this bounded fixture.",
       "execution_status": "observed",
       "redaction": "Synthetic fixture data only; no secret values included",
-      "revision": "Synthetic fixture source shipped with OVER 0.1.0; no execution claim"
+      "revision": "snapshot:sha256:90f5e90fdae0de0c6679cd7227d85faf85f684a9fde407c866189c1e18d2be1d",
+      "context": {
+        "repository_id": "synthetic:over-evaluation",
+        "audit_id": "illustrative-static-profile-audit",
+        "stage": "audit",
+        "finding_ids": [
+          "F-001"
+        ],
+        "attempt_id": null,
+        "artifacts": [
+          {
+            "path": "evals/fixtures/api/profiles.py",
+            "sha256": "f42f2fc5be63ab5e0e384b2de43780d152e87e6a67868df45353712c3242a951"
+          }
+        ]
+      }
     }
   ],
   "findings": [
@@ -54,7 +71,8 @@
       "verification": {
         "status": "open",
         "evidence_ids": [],
-        "note": "No remediation or post-fix verification performed."
+        "note": "No remediation or post-fix verification performed.",
+        "remediation": null
       }
     }
   ],
@@ -95,7 +113,7 @@
     }
   ],
   "summary": {
-    "policy": "over-0.2",
+    "policy": "over-0.3",
     "score": 0.0,
     "coverage": 1.0,
     "passing_weight": 0,
@@ -134,5 +152,12 @@
   ],
   "planned_at": "2026-12-29T12:59:00Z",
   "plan_changes": [],
-  "previous_audit": null
+  "previous_audit": null,
+  "repository_id": "synthetic:over-evaluation",
+  "artifacts": [
+    {
+      "path": "evals/fixtures/api/profiles.py",
+      "sha256": "f42f2fc5be63ab5e0e384b2de43780d152e87e6a67868df45353712c3242a951"
+    }
+  ]
 }

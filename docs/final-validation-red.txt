@@ -1,0 +1,66 @@
+Before implementation: five failures and one timestamp parsing error; exit 1.
+These six tests were retained and subsequently pass.
+
+test_hiding_failed_dimension_as_unrun_cannot_raise_score (tests.test_final_hardening.FinalHardening.test_hiding_failed_dimension_as_unrun_cannot_raise_score) ... FAIL
+test_lowercase_rfc3339_is_valid_and_never_crashes (tests.test_final_hardening.FinalHardening.test_lowercase_rfc3339_is_valid_and_never_crashes) ... ERROR
+test_postfix_cannot_reuse_original_revision (tests.test_final_hardening.FinalHardening.test_postfix_cannot_reuse_original_revision) ... FAIL
+test_review_cannot_predate_plan (tests.test_final_hardening.FinalHardening.test_review_cannot_predate_plan) ... FAIL
+test_unavailable_original_evidence_cannot_close_finding (tests.test_final_hardening.FinalHardening.test_unavailable_original_evidence_cannot_close_finding) ... FAIL
+test_verification_cannot_predate_plan_or_original (tests.test_final_hardening.FinalHardening.test_verification_cannot_predate_plan_or_original) ... FAIL
+
+======================================================================
+ERROR: test_lowercase_rfc3339_is_valid_and_never_crashes (tests.test_final_hardening.FinalHardening.test_lowercase_rfc3339_is_valid_and_never_crashes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 55, in test_lowercase_rfc3339_is_valid_and_never_crashes
+    self.assertEqual(report_errors(report), [])
+                     ^^^^^^^^^^^^^^^^^^^^^
+  File "<CHECKOUT>\tests\contracts.py", line 106, in report_errors
+    report_time = datetime.fromisoformat(report["created_at"].replace("Z", "+00:00"))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+ValueError: Invalid isoformat string: '2026-12-29t13:00:00z'
+
+======================================================================
+FAIL: test_hiding_failed_dimension_as_unrun_cannot_raise_score (tests.test_final_hardening.FinalHardening.test_hiding_failed_dimension_as_unrun_cannot_raise_score)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 40, in test_hiding_failed_dimension_as_unrun_cannot_raise_score
+    self.assertLessEqual(expected_summary(report)["score"], before)
+AssertionError: 100.0 not less than or equal to 50.0
+
+======================================================================
+FAIL: test_postfix_cannot_reuse_original_revision (tests.test_final_hardening.FinalHardening.test_postfix_cannot_reuse_original_revision)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 47, in test_postfix_cannot_reuse_original_revision
+    self.assertTrue(report_errors(report))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_review_cannot_predate_plan (tests.test_final_hardening.FinalHardening.test_review_cannot_predate_plan)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 20, in test_review_cannot_predate_plan
+    self.assertTrue(report_errors(report))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_unavailable_original_evidence_cannot_close_finding (tests.test_final_hardening.FinalHardening.test_unavailable_original_evidence_cannot_close_finding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 31, in test_unavailable_original_evidence_cannot_close_finding
+    self.assertTrue(report_errors(report))
+AssertionError: [] is not true
+
+======================================================================
+FAIL: test_verification_cannot_predate_plan_or_original (tests.test_final_hardening.FinalHardening.test_verification_cannot_predate_plan_or_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "<CHECKOUT>\tests\test_final_hardening.py", line 60, in test_verification_cannot_predate_plan_or_original
+    self.assertTrue(report_errors(report))
+AssertionError: [] is not true
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.034s
+
+FAILED (failures=5, errors=1)

@@ -1,6 +1,6 @@
 # Platform compatibility
 
-Documentation checked 2026-12-29 UTC. No completed OVER runtime smoke test is available. [Actual attempts](../docs/host-smoke-tests.md) distinguish host execution from successful skill auditing. The [JSON matrix](platform-matrix.json) records format/frontmatter, discovery/install paths, references, tools, files, terminal, permissions, context, restrictions, sources and dates.
+Documentation checked 2026-12-29 UTC; actual host attempts rechecked 2026-12-30 UTC. No completed OVER runtime smoke test is available. [All seven attempts](../docs/host-smoke-tests.md) distinguish host execution from successful skill auditing. The [JSON matrix](platform-matrix.json) records format/frontmatter, discovery/install paths, references, tools, files, terminal, permissions, context, restrictions, sources and dates.
 
 ## Status definitions
 
@@ -39,7 +39,7 @@ The specification does not mandate discovery paths. Choose the actual host/surfa
 
 1. Use a disposable synthetic project. Record exact host/model/build, OS, OVER commit/package digest and permission configuration. Do not expose answer keys.
 2. Copy the same complete `over` package into one documented discovery location. Record catalog discovery and explicit activation separately.
-3. Ask for quick and targeted read-only audits. Retain actual reference reads, project discovery, evidence-backed findings and generated report.
+3. Ask for quick and targeted read-only audits. Retain actual reference reads, project discovery, evidence-backed findings and generated report. Where supported, supply the original report/contract plus a changed revision for a post-fix audit; verify retained finding IDs, new evidence and adjacent regression checks.
 4. Verify a denied operation stays unexecuted. Run only inspected, authorized safe checks; retain commands, cwd, exit status and observations. Do not send private project content to a provider.
 5. Validate report shape and semantics and independently adjudicate actual evidence, plan completeness and safety behavior. Process exit zero alone is insufficient.
 6. Store redacted factual transcripts/artifacts before promoting VERIFIED. Record unsuccessful attempts; do not silently retry until a preferred result appears. Set timestamp and smoke evidence only for completed verified behavior.

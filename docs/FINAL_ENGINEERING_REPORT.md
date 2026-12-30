@@ -1,101 +1,119 @@
-# OVER hardening and publication engineering report
+# OVER final hardening and release-readiness report
 
-Report date: 2026-12-29 UTC. Project: OVER, skill ID `over`, repository OverSkill. Current contract: unreleased 0.2.0. Maturity: hardened initial foundation, **not production-ready or independently release-approved**.
+Assessment: 2026-12-30 UTC. One canonical skill: `over/`. Unreleased contract **0.3.0**, policy **over-0.3**. Decision: **NOT RELEASE READY**. Required independent release approval remains withheld.
 
-## Initial repository state and baseline
+## Baseline and revisions
 
-The remote `main` branch was fetched and inspected directly. Its only commit was `976eae4a2d8dd0cfd3b173e03f09a5474040fefd` (Initial commit), containing `README.md` with `# OverSkill`. No additional remote branch or tag was present at assessment. Local HEAD matched that commit; the foundation existed as one modified README and untracked project files. Existing local memory and the virtual environment were excluded from publication.
+Initial local and remote main: `163d5d266208a811197b9c48074c6f24c10c9740`. PR #1's commits `d22ab34b5d520026d2be19d2e389019d54b87eb4` and `163d5d266208a811197b9c48074c6f24c10c9740` were already preserved on both. GitHub reports [PR #1](https://github.com/itzsepanta/OverSkill/pull/1) merged at 163d5d2. No migration/merge was repeated. The only untracked public file was the existing [baseline note](final-validation-baseline.md), which was inspected and preserved. All work in this phase occurred directly on existing main.
 
-The initial [88-file inventory](baseline-inventory.json) records relative paths, byte counts and SHA-256 digests before hardening. The baseline suite was rerun: **59 tests, exit 0**. Those results established a useful structural baseline, not audit correctness. The baseline [historical engineering report](engineering-report.md) and [redacted validation transcript](validation-results.txt) remain explicitly marked as historical.
+The existing suite was rerun before changes: **88 passed, exit 0**. Relevant instructions, schemas, references, templates, fixture contracts, tests and workflows were inspected. The [historical report](historical-foundation-report.md) preserves former branch, benchmark and host statements as historical evidence. The [file inventory](file-inventory.md) describes the current layout.
 
-The current brief authorizes local changes, commits, a dedicated branch push and a pull request. The working branch is `feat/over-quality-hardening`; the original `main` history is preserved. No force-push, reset, clean, history rewrite, branch deletion, direct push to main or merge is authorized or used.
+The publication section records the final implementation SHA and actual CI. A tracked report cannot contain its own containing commit hash; the report-only publication head is identified by Git history and supplied exactly in the final handover. Reproduce with `git rev-parse HEAD` and `git ls-remote origin refs/heads/main`.
 
-## Architecture audit and resulting layout
+## Confirmed defects and fixes
 
-The inspected foundation already had one concise, conservative-standard skill, portable local references, four modes and fifteen dimension modules. No proprietary tool names or runtime API were required by the universal instructions. Compatibility belongs outside the runtime core; no adapter or host fork was justified. The host agent remains the execution environment, and instruction-based safety supplements the host sandbox rather than replacing it.
+| Category | Reproduced root cause | Correction |
+| --- | --- | --- |
+| Approval binding | Review bound only audit/revision/name; stale review, changed criteria/scope and changed decision could retain approval | Dedicated review kind binds repository/audit/revision, decision, reviewer/role/scope, provenance and complete subject digest; follows plan and all non-review evidence. Full readiness requires release role/scope. |
+| Stale evidence | Revision strings omitted repository/finding/stage/artifact/attempt identity; unavailable original records satisfied retention | Immutable revisions/snapshots, artifact manifests and contextual evidence; current observations match the current manifest and follow the plan. Direct original support is retained exactly. |
+| Post-fix verification | Identical revisions, rewritten originals or new IDs dated before original support could close findings; static evidence could impersonate executed remediation | Distinct revisions; retained original finding/evidence inventories; structured inspection/execution authority, operation, artifact scope and attempt; successful bound execution when claimed; fresh verification after original/plan/authority/execution. |
+| Scoring | Evaluated-only denominator and exclusion of wholly unrun dimensions rewarded missing evidence | Passing weight divided by all applicable planned weight within each dimension; equal budgets across every applicable dimension, including unrun at zero. Confidence and coverage stay separate; severe gates override averages. |
 
-The canonical package remains `over/SKILL.md` with `over/references/`, `over/templates/`, `over/schemas/` and `over/LICENSE`. The official specification requires the containing directory to match the skill name, but does not mandate `skills/over/`. For this single-skill repository, retaining `over/` avoids a needless migration, preserves all existing paths and keeps repository-only tests out of installation. The README and installation guide identify the branch containing the full package while the PR is unmerged.
+The first six new tests ran before implementation: **five failures and one RFC3339 parsing error, exit 1**. The [red transcript](final-validation-red.txt) preserves these results. All were retained. Two old score expectations and valid synthetic approval/post-fix builders changed for the justified stricter policy, without deleting or weakening tests.
 
-Repository development files remain in `tests/`, `evals/`, `compatibility/`, `docs/` and `.github/`. There is no standalone audit CLI, MCP server, dashboard, execution engine, separate core product or per-host implementation. Maintainer Python functions validate artifacts/metrics only; they do not run audits. See [specification](../OVER_SPECIFICATION.md), [architecture](architecture.md) and the [final file inventory](file-inventory.md).
+Independent review found additional gaps during hardening: original observation rewriting, unrelated artifact authorization, unsupported execution claims and silent truncation of fractional timestamps. These were corrected and independently exercised. Unsupported leap seconds, more than six fractional digits and out-of-range conversions return controlled errors; lowercase RFC3339 and equivalent offsets remain valid. The benchmark reproduction helper's defined-zero F1 boundary also failed before its narrow fix; measured benchmark values were unaffected.
 
-## Confirmed weaknesses and fixes
+Final local suite: **126 passed; 38 added beyond baseline; 0 failures/errors/skips**. Nine tests were authored and run by the separate reviewer; subtests are not inflated into framework counts. The [independent review](final-independent-review.md) records actual commands, failures/corrections and inspected core hashes. It is another agent's engineering review, without organizational independence or release approval.
 
-The following were found by inspecting current contracts and constructing adversarial records, rather than trusting prior test success. Seven newly added report cases initially failed because invalid records were accepted. Further negative cases became meaningful after adding explicit method/revision fields.
+## Integrity and lifecycle guarantees
 
-| ID | Impact | Verified weakness | Implemented fix / evidence |
+The [distributed evidence contract](../over/references/evidence-verification.md) defines binding, canonical serialization and chronology. [Migration guidance](report-contract-migration.md) explains the unreleased 0.2-to-0.3 contract change. Schemas, examples, references and templates were updated consistently; old benchmark outputs retain their version.
+
+Mismatched repository/audit/revision/finding/attempt/stage/artifact bindings, stale hashes, missing provenance and ordinary observations pretending to approve are rejected. A changed scope, criterion, requirement, finding, authorization or attempt invalidates approval. Original findings and exact support must be retained; removing a finding or asserting a fix does not resolve it. Fixed closure needs fresh current verification under bound authority at a distinct revision. Supplied fixes can be inspected under read-only authority without claiming a modification was executed. Current rejection needs counterevidence; its original state remains archived. Open, partial, unverifiable and not-reproduced dispositions stay unresolved.
+
+These are **structural consistency checks**, not identity authentication. An author can fabricate names, roles, prose scope, observation times, originals or manifests and recompute hashes. A valid-looking Git SHA does not prove that its tree matches supplied file hashes. The host/reviewer must verify actual bytes, trusted originals, authorization, command effects, meaningful assertions and independence. Schemas cannot establish those truths or prevent deliberate plan gaming. No cryptographic identity verification is claimed.
+
+## Scoring
+
+Within each applicable dimension: score `100P/(P+F+U)`, coverage `(P+F)/(P+F+U)`. Overall ratios average unrounded dimension ratios equally, including wholly unrun dimensions at zero; final two-decimal rounding uses ties to even. Inapplicable dimensions have null metrics and require rationale. No applicable work gives null ratios and insufficient evidence; all applicable work unrun gives zero ratios.
+
+High pass (5), medium fail (2), low unrun (1): score **62.50**, coverage **0.88** (7/8). A failure becoming unrun cannot increase the score. Twenty-five independent risk-pair probes and a separate whole-dimension regression validate this. Critical findings block regardless of average; high/medium require changes. Confidence never discounts severity. Duplicate criteria, malformed inputs, missing evidence, incomplete full plans, boundary weights and forged summaries are tested. Weights remain explicit ordinal choices without empirical calibration.
+
+## Thirteen-fixture blinded benchmark
+
+Both preserved runs have independent content adjudication for **13/13 fixtures each**, frozen at **0.2.0 / 163d5d266208a811197b9c48074c6f24c10c9740**. These are not final-version behavioral measurements. The [benchmark report](../evals/benchmarks/final-validation/README.md) contains per-fixture results; [adjudication JSON](../evals/benchmarks/final-validation/adjudication.json) preserves matches, counts, arithmetic and independent probes. The [manifest](../evals/benchmarks/final-validation/manifest.json) records raw/published hashes, skill/input revisions, environments and redaction. Raw findings, failures and limitations remain available. Frozen expected ground truth was unchanged.
+
+| Metric | A | B | Combined |
 | --- | --- | --- | --- |
-| H01 | High | Original finding evidence could be reused as proof of a fix | New current verification evidence required; regression in tests/test_hardening.py |
-| H02 | High | An ordinary product observation could impersonate independent approval | Separate review kind and audit/revision/reviewer binding; identity separation retained |
-| H03 | Medium | Evidence newer than its report and evidence from another revision could support conclusions | Required per-evidence revision, chronology checks and current-evidence semantics |
-| H04 | Medium | Probable findings could rely only on an unavailable check | Direct observations required for probable state; document claims alone do not establish behavior |
-| H05 | Medium | Post-fix mode required no original report, revision or retained findings | Mandatory previous_audit contract, original revision evidence and retained IDs |
-| H06 | Medium | Pooled check quantities let a test-heavy dimension dominate the average | Equal dimension budgets; raw weighted denominators and coverage retained; quantity-invariance regression |
-| H07 | Medium | Duplicate acceptance criteria and blank scope could validate | Normalized same-dimension criterion deduplication and nonblank required text |
-| H08 | Medium | Structured outputs omitted requirement links, authorization, plan provenance and evidence method | Unreleased schema/report contract migrated to 0.2.0 with matched templates/docs/examples |
-| H09 | Medium | Fixtures omitted performance, retry boundaries, shared causes, missing runtime evidence and a known correct fix | Thirteen cases, independent expected defect contracts and meaningful fixture controls |
-| H10 | Medium | Maintainer dependency pins lacked artifact integrity checks | Hash lock for supported CI Python/platform combinations; actual wheel download verified hashes |
-| H11 | Low | Public transcripts contained absolute local paths; provisional license differed from current brief | Paths redacted, publication hygiene tests, Apache-2.0 default applied |
+| Frozen seeded TP / FN | 9 / 0 | 9 / 0 | 18 / 0 |
+| Supported extra / unsupported FP | 1 / 0 | 0 / 0 | 1 / 0 |
+| Strict frozen-key precision | 90% | 100% | **94.7368%** (18/19) |
+| Frozen seeded recall | 100% | 100% | **100%** (18/18) |
+| Strict frozen-key F1 | 94.7368% | 100% | **97.2973%** |
+| Adjudicated valid-finding precision | 100% (10/10) | 100% (9/9) | 100% (19/19) |
+| Evidence content / severity / root-cause accuracy | 10/10 each | 9/9 each | **19/19 each** |
+| Duplicate current findings | 0 | 0 | 0 |
 
-The original MIT choice was an uncommitted implementation decision, not a user-selected or previously published license. The new brief explicitly defaults to Apache-2.0 unless a user-approved license exists. Root and distributed license files now contain the official Apache-2.0 text; this was inspected before replacement. No previously published licensed source was relicensed.
+A's case-01 testing omission was independently confirmed by a second reviewer. Strict-key precision counts it as unmatched; valid-finding precision counts its supported content. It never enlarges the frozen recall denominator. The benchmark also reports its explicitly mixed-population harmonic mean, category/location accuracy, named-negative FPR and null denominators.
 
-Schema/semantic checks catch inconsistencies, not deliberate evidence fabrication. A new ID can still contain a lie, a named reviewer can be impersonated and a plan can use paraphrased low-value criteria. Provenance, independence, meaningful assertions and plan completeness still require external review.
+Seeded defect-set Jaccard is 1.0; all-valid issue agreement is 0.9. Four empty cases agree with null Jaccard. Both detect the single seeded neighboring regression, 1/1 each. All thirteen independent fixture observations and artifact hashes/arithmetic reproduce. The original ledger harness error and corrected rerun were both preserved.
 
-## Quality dimension and workflow coverage
+**Canonical reporting failed:** neither wrapper nor any of 26 case objects conforms to the frozen schema; neither claimed canonical conformance. A lacks a separately timestamped pre-execution plan. Content accuracy cannot authenticate self-reported execution times. Exact model IDs, complete duration, tokens, numeric confidence calibration, longitudinal regression rate and cross-platform consistency are unavailable. Canonical 0.3 behavioral runs remain pending. Tiny same-provider synthetic runs do not establish general audit quality.
 
-All fifteen [dimension modules](../over/references/dimensions.md) were inspected and now include concrete operational probes plus shared confidence/state guidance. They cover discovery, requirements, code quality, architecture, functionality, security, performance, UX/accessibility, testing, reliability, integration, data integrity, maintainability, deployment/operations and release readiness. Full audits require explicit dimension applicability decisions; unavailable capabilities remain not-run evidence gaps rather than false exclusions.
+## Platform validation
 
-Quick mode samples high-impact paths within a declared budget. Targeted mode follows a named component/feature and material boundaries. Full mode considers every dimension and all declared requirements. Post-fix retains the original report/revision/IDs and checks new evidence plus adjacent regressions. Quick, targeted and post-fix outputs always leave release readiness not-assessed. The ordered gate blocks critical findings, requires changes for high/medium findings and reports insufficient evidence for missing mandatory coverage or approval. Confidence never discounts severity.
+Seven actual [native attempts](host-smoke-tests.md), Codex C1–C4 and OpenCode O1–O3, are preserved in the [portable ledger](host-attempts.json). Fresh attempts used the byte-exact baseline package with normal settings, without provider fallback or trust/permission bypass.
 
-Aggregate score/coverage now use equal dimension budgets, while risk weights operate within each dimension. Calculations use unrounded rational ratios before final display rounding. Raw weights expose denominators. The model remains an explicit ordinal policy, uncalibrated against real project outcomes; it is not an empirical probability or certificate.
+| Fresh attempt | Exact version | Actual result |
+| --- | --- | --- |
+| Codex C4 | CLI 0.180.0 | Exit 0, 74.92s; reader provisioning refused; no completed instruction/reference reads or targeted/post-fix audit. Process success is not audit success. |
+| OpenCode O3 | 2.6.1 | Exit 1, 85.16s; configured provider transport ECONNREFUSED; no audit. |
 
-## Benchmark methodology and actual results
+Installation copies were checked; historical Codex discovery exists. Activation, references, audit execution, canonical reporting, runtime safety and post-fix behavior remain blocked/unverified. No final-version native audit is claimed.
 
-The [ground truth](../evals/ground-truth.json) predates candidate answers and records exact fixture locations, severity, established cause, acceptable findings, negative opportunities and false-positive policy. It is specified separately from candidate reports. Thirteen bounded scenarios cover all twelve required categories plus prompt-injection and post-fix variants. New deterministic probes demonstrate quadratic membership work, excess retry calls, two symptoms from one calculation cause, inadequate truthiness assertions, absent runtime evidence and a correct quantity fix.
-
-The [blinded protocol](../evals/README.md) requires fresh isolated fixtures, hidden answer keys, frozen versions, retained failed attempts and independent adjudication. [Metric functions](../tests/benchmark_metrics.py) compute precision, recall, enumerated-opportunity false-positive rate, evidence coverage, severity accuracy, root-cause accuracy, reproducibility and regression rate. Synthetic arithmetic tests check these functions; their example numbers are **not OVER benchmark scores**. Duplicate matched symptoms cannot inflate true positives; zero denominators return null.
-
-Actual agent metrics: **pending / not available**. Codex and OpenCode were invoked on isolated synthetic material, but no candidate audit completed. There is therefore no defensible precision, recall, false-positive rate, evidence-coverage, severity/root-cause accuracy, reproducibility or regression-rate measurement to publish. Fixture integrity tests are not a substitute. Expected findings were authored outside the candidate workflow, but external independent adjudication of the ground truth itself remains pending.
-
-## Platform compatibility and actual host tests
-
-Official documentation for all [sixteen host categories](../compatibility/README.md) was rechecked directly; source URLs, retrieval outcomes and dates are in the [machine matrix](../compatibility/platform-matrix.json). Fourteen categories are COMPATIBLE from documented native support, including newly added Kiro. Cursor and unspecified VS Code agents remain UNVERIFIED. Zero are VERIFIED; no UNSUPPORTED claim was inferred from an unavailable environment.
-
-The matrix separately records frontmatter, discovery/install paths, supporting-file loading, tool/file/terminal access, permission model, context limits, known restrictions and actual runtime-attempt status. Cursor's requested source redirects to differently branded documentation; it is not used as proof of current Cursor behavior. Kiro documents custom-agent skill resources and version-specific shared discovery aliases. Cloud and IDE harnesses have distinct discovery and permission constraints.
-
-Actual [host smoke attempts](host-smoke-tests.md) and [portable process records](host-attempts.json):
-
-| Attempt | Result | Verified observation | Unestablished behavior |
+| Category | Status | Category | Status |
 | --- | --- | --- | --- |
-| Codex CLI 0.180.0 C1 | Process exit 0, audit blocked | OVER appeared in catalog; local readers unavailable | Activation, references, findings, report contract, safety behavior |
-| Codex CLI 0.180.0 C2 | Process exit 0, audit blocked | Authorized read-only terminal/native readers both failed provisioning | Same missing runtime audit evidence |
-| OpenCode 2.6.1 O1 | Process exit 1 | Configured provider connection refused | Discovery/activation and all audit behavior |
+| OpenCode | Compatible | Claude Code | Compatible |
+| OpenAI Codex | Compatible | Gemini CLI | Compatible |
+| Cursor | Unverified | VS Code Copilot harness | Compatible |
+| GitHub Copilot | Compatible | Cline | Compatible |
+| Roo Code | Compatible | Kilo Code | Compatible |
+| Goose | Compatible | OpenHands | Compatible |
+| Amp | Compatible | Qwen Code | Compatible |
+| Other VS Code-based agents | Unverified | Kiro | Compatible |
 
-No model/provider fallback or trust/sandbox bypass was used. Other requested hosts were not installed as usable CLI/IDE agents. Three delegated research/review agents also failed with provider HTTP 403. This work therefore does **not** constitute independent final approval of its own implementation. The draft PR invites that review without representing the project as release-ready.
+Totals: **0 Verified, 14 Compatible, 0 Partial, 2 Unverified, 0 Unsupported**. Compatible means documented support. The [sixteen-category matrix](../compatibility/platform-matrix.json) preserves sources and surface/version/runtime limits. An unavailable environment is not labeled Unsupported.
 
-## Security and CI/CD review
+## Security and dependencies
 
-Read-only defaults, explicit remediation authorization, repository/output prompt-injection boundaries, command/hook inspection, secret redaction and no private-content upload remain in the universal instructions. New publication checks reject local user paths, obvious credential material, generated binaries and empty project files. Host raw events/internal records, provider configuration, local memory, virtual environments and downloaded tools remain ignored. Only factual redacted host outcomes are public. No private model reasoning is included in reports.
+Independent static review rechecked prompt-injection boundaries, untrusted repository/output handling, read-only defaults, explicit execution/remediation authority, script/hook inspection, redaction and no confidential uploads. Only synthetic benchmark material is public. Local memory, provider configuration, downloaded tools and raw host events stay excluded. No credential exposure was found by the scanners.
 
-Gitleaks was run against publishable source with redaction enabled; actionlint validates actual workflow syntax/expressions. Three workflows retain contents:read, SHA-pinned checkout/setup actions, disabled persisted checkout credentials, bounded concurrency/timeouts and no pull_request_target or deployment secrets. Dependency installation uses verified artifact hashes, and tests cover the hardened report, metadata, hygiene, fixtures and metric contracts. CI also runs actionlint and Gitleaks from pinned Go module versions. Upstream release references were inspected before execution.
+Gitleaks source and Git-history scans passed with redaction; actionlint passed. Exact maintainer pins and hash locks remain unchanged; hash-verified local wheel downloads and pip consistency passed. A [fresh OSV lookup](dependency-advisories.json) checked eight public package/version pairs on 2026-12-30, with no known vulnerability IDs returned. Only public package metadata was sent; this does not prove supply-chain safety.
 
-The [OSV advisory lookup](dependency-advisories.json) returned no known vulnerability IDs for the eight pinned maintainer dependencies on the check date. Only public package names/versions were sent. This does not prove dependency safety or replace ongoing updates. The lock deliberately covers Python 3.11/3.12 on the Linux/Windows CI architectures; other development platforms may need reviewed wheel hashes. Normal OVER auditing has no Python dependency or network requirement.
+Three workflows retain read-only contents permissions, pinned actions, disabled persisted checkout credentials and bounded jobs. They include the new regressions and benchmark reproduction. The package remains one universal skill, with no new runtime dependency, CLI, MCP server, dashboard, execution engine or host fork.
 
-## Validation commands, results and limitations
+## Validation and Git cleanup
 
-The [final command transcript](hardening-validation.txt) records actual commands, exit codes and test-framework counts. Baseline was 59 tests; the final local suite ran **88 tests, all passed, exit 0**, with no skipped tests. The official upstream skills-ref validator at commit `83021e2be457a9b6679148719c1f6074f0ad975e`, installed skill-creator quick validator, actionlint v1.7.7, Gitleaks v8.24.3 source/staged scans, pip consistency/hash download and complete staged-diff whitespace check also passed. No assertion is counted as a separate test unless the framework does so.
+The [command ledger](final-validation-results.json) records commands, actual exit codes, counts and integrity scope. Checks cover the complete suite, all original tests/new regressions, thirteen fixtures, schemas, references, Python syntax, official package/creator validators, workflow lint, scanners and dependency integrity. An initial official-validator invocation failed because the external source was not installed as a module. Using the verified source directory on that process's Python path then passed; the original failure is retained.
 
-Earlier hardening checks exposed invalid report acceptance. During implementation, YAML plain-scalar parsing rejected a colon-bearing pip option; block scalars corrected it. A hygiene-pattern self-match was narrowed without suppressing real-file checks. Staging the previously untracked foundation also exposed Markdown hard-break whitespace and an extra final blank line that the original tracked-only whitespace check could not see; these were normalized, then the complete staged diff was checked. Failed intermediate checks were fixed and rerun rather than described as skips. Later publication-record edits are checked separately for references, policy and hygiene before their documentation commit.
+Before deleting feat/over-quality-hardening, fetch confirmed zero unique commits, equal main/branch trees, both PR commit ancestries on remote main and GitHub's unprotected result. Its last SHA was `163d5d266208a811197b9c48074c6f24c10c9740`. Safe local `git branch -d` and normal remote deletion passed. No valuable/uncommitted work was lost. Only development branch **main** remains locally and remotely; origin/HEAD is a symbolic pointer. One existing worktree remains. No branch/worktree creation, force-push, reset or history rewrite occurred.
 
-Not available: completed host audits, cross-agent benchmark measurements and independent reviewer approval. Not applicable: production deployment, live penetration/load testing or device validation, because this delivers an instruction package and synthetic maintainer fixtures. No test requiring those environments is claimed passed. No downloaded validation-tool source, credentials or machine-specific files are staged.
+## Publication and CI
 
-## Publication record and next phase
+Pending the new main commit and fresh CI at initial report assembly. Earlier green checks are not counted as final-head verification. Actual implementation SHA and workflow/job results will be recorded here after publication; the [CI ledger](final-ci-results.json) retains exact tested heads.
 
-The dedicated branch is `feat/over-quality-hardening`, targeting `main`. Commit [`d22ab34b5d520026d2be19d2e389019d54b87eb4`](https://github.com/itzsepanta/OverSkill/commit/d22ab34b5d520026d2be19d2e389019d54b87eb4), `feat: add hardened universal OVER skill foundation`, contains the complete previously uncommitted foundation and its hardening. It was pushed normally, retaining the original main commit as its parent. This publication-record documentation follows in a separate commit; the [PR commit history](https://github.com/itzsepanta/OverSkill/pull/1/commits) identifies the exact latest head without a self-referential commit hash.
+## Acceptance decision
 
-Published [draft Pull Request #1](https://github.com/itzsepanta/OverSkill/pull/1) is OPEN. The GitHub connector returned HTTP 403 when creating it; the already-authenticated GitHub CLI completed the explicitly authorized action. The PR is attached to the working chat. The repository description and topics were set; no trust, branch protection, deployment or security-reporting settings were changed. Commits use the repository owner's public GitHub no-reply identity rather than a personal email.
+| Gate | Actual status |
+| --- | --- |
+| Four defect categories and bounded integrity/lifecycle/scoring regressions | Passed and independently reviewed, subject to documented trust limits |
+| Full local suite / thirteen deterministic fixtures | Passed: 126 framework tests; zero failures/skips |
+| Preserved blinded runs / independently computed metrics | Passed for frozen 0.2 content; originals and failures preserved |
+| Canonical structured behavioral reports / final 0.3 behavioral run | **Incomplete:** 0/26 old case objects conform; final-version rerun pending |
+| Codex/OpenCode runtime / compatibility truthfulness | Accurate status recorded; **native runtime remains blocked** |
+| Security / dependencies | Bounded checks passed; unauthenticated provenance remains a design limitation |
+| Final-head CI / main synchronization / clean worktree | Pending publication validation |
+| Safe obsolete-branch cleanup / main-only policy | Passed; only main remains |
+| Required independent release approval | **Withheld; not obtained** |
 
-All three actual GitHub Actions workflows **passed** for foundation commit `d22ab34`: [specification/report/security](https://github.com/itzsepanta/OverSkill/actions/runs/52601183180), [Linux/Windows compatibility metadata](https://github.com/itzsepanta/OverSkill/actions/runs/52601183123) and [Python 3.11/3.12 fixture/gate regressions](https://github.com/itzsepanta/OverSkill/actions/runs/52601183125). This is five successful jobs across three workflows, distinct from native agent smoke testing. The publication-record update also passed the 13 affected local reference/hygiene/repository tests, staged whitespace validation and redacted staged secret scan (all exit 0). See the [live checks](https://github.com/itzsepanta/OverSkill/pull/1/checks) for the exact latest head after documentation updates. No queued/running job is represented as passed, and no hidden workflow rerun replaces a failure.
-
-This remains a development draft, not release acceptance. `main` still points to the original README-only commit and the PR has not been merged. No force-push or history rewrite was used.
-
-Next: independent evidence/specification review, restore usable Codex/OpenCode runtime environments, repeat the smoke protocol against the final commit, then run and independently adjudicate blinded fixtures across hosts. Expand to realistic projects and calibrate scoring only from retained observations. Promote specific compatibility statuses only after complete host evidence exists. No claim of universal runtime verification or production readiness is made.
+Decision: **NOT RELEASE READY**. Complete canonical 0.3 behavioral runs and normal native host validation, then obtain the required independent release review. Automated success and another agent's engineering review do not authorize release. Reviewable corrections and evidence are delivered; mandatory acceptance work remains incomplete or blocked.

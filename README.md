@@ -4,13 +4,13 @@
 
 OVER is a single, agent-agnostic Software Quality Assurance Agent Skill. It guides a host coding agent through scoped, evidence-driven audits, root-cause investigation, quality gates and actionable reporting. It defaults to read-only inspection and distinguishes confirmed findings from hypotheses and rejected claims.
 
-**Maturity: initial foundation (0.2.0).** The skill, fifteen audit modules, report schemas, fixtures and maintainer validation are implemented. Host runtime compatibility and behavioral benchmark performance have not been verified. See the [final engineering report](docs/FINAL_ENGINEERING_REPORT.md) for actual results and limitations.
+**Maturity: unreleased 0.3.0 hardening; NOT RELEASE READY.** The skill, fifteen audit modules, report schemas, fixtures and maintainer validation are implemented. Both preserved thirteen-fixture runs of version 0.2.0 have undergone [independent content adjudication](evals/benchmarks/final-validation/README.md); their evaluation wrappers do not satisfy the canonical report schema. Native host runtime validation remains blocked, and independent release approval is withheld. See the [final engineering report](docs/FINAL_ENGINEERING_REPORT.md) for evidence and acceptance gates.
 
 ## Install
 
 Install the complete [over directory](over/SKILL.md) into a discovery location supported by your host, keeping its name `over`. For example, hosts documenting the shared convention can use `<project>/.agents/skills/over/`; Claude Code documents `.claude/skills/over/`. Keep references, templates and schemas beside SKILL.md. Do not copy just the entry point.
 
-See [installation](docs/installation.md) and the [dated compatibility matrix](compatibility/README.md) before choosing a path. The complete foundation is on the `feat/over-quality-hardening` branch while its pull request awaits review; `main` may still contain only the initial README.
+Obtain the complete package from a reviewed revision of `main`. See [installation](docs/installation.md) and the [dated compatibility matrix](compatibility/README.md) before choosing a path. A successful copy does not establish runtime compatibility.
 
 ## Use
 
@@ -46,6 +46,8 @@ OVER uses the host agent as its runtime. There is no standalone CLI, service, da
 
 ## Develop and validate
 
+`main` is the only permitted development branch. Work directly on `main`; never create another branch or Git worktree, force-push or rewrite published history. Inspect and preserve existing changes before editing. See [contributing](CONTRIBUTING.md) for the validation and independent-review requirements.
+
 Python 3.11+ is needed only for repository validation:
 
 ```sh
@@ -61,5 +63,5 @@ Validate with the virtual environment's Python; on Windows without activation, u
 
 - [Engineering specification](OVER_SPECIFICATION.md) and [architecture](docs/architecture.md)
 - [Research and gaps](docs/research-and-gaps.md) and [final engineering report](docs/FINAL_ENGINEERING_REPORT.md)
-- [Evaluation protocol](evals/README.md), [benchmark definitions](evals/benchmarks/README.md) and [FAQ](docs/faq.md)
+- [Evaluation protocol](evals/README.md), [benchmark definitions](evals/benchmarks/README.md), [preserved runs and adjudication](evals/benchmarks/final-validation/README.md) and [FAQ](docs/faq.md)
 - [Changelog](CHANGELOG.md), [code of conduct](CODE_OF_CONDUCT.md) and [Apache-2.0 license](LICENSE)

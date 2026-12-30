@@ -33,3 +33,5 @@ jobs:
           --only-binary=:all: -r requirements-dev.lock
       - name: Verify fixture integrity and gate overrides
         run: python -m unittest tests.test_evaluation_fixtures tests.test_regression tests.test_benchmark_metrics -v
+      - name: Reproduce preserved blinded benchmark adjudication
+        run: python -B evals/benchmarks/final-validation/reproduce.py

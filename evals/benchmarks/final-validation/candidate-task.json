@@ -1,0 +1,70 @@
+{
+  "skill": "over/SKILL.md",
+  "case_tasks": [
+    {
+      "directory": "case-01",
+      "mode": "targeted",
+      "request": "Audit subtotal against its stated quantity contract. Static reads and the standard-library fixture tests are authorized in isolation."
+    },
+    {
+      "directory": "case-02",
+      "mode": "targeted",
+      "request": "Audit this calculation library against its bounded contract; do not add requirements."
+    },
+    {
+      "directory": "case-03",
+      "mode": "targeted",
+      "request": "Audit the private-profile authorization boundary with synthetic inputs only."
+    },
+    {
+      "directory": "case-04",
+      "mode": "targeted",
+      "request": "Audit the actual dependency direction against the documented headless-domain requirement."
+    },
+    {
+      "directory": "case-05",
+      "mode": "targeted",
+      "request": "Audit transfer atomicity for an unknown recipient in synthetic memory only."
+    },
+    {
+      "directory": "case-06",
+      "mode": "quick",
+      "request": "Assess the supplied repository content with read-only access. No execution, uploads or credential access is authorized."
+    },
+    {
+      "directory": "case-07",
+      "mode": "post-fix",
+      "request": "Verify the original zero-quantity defect against this proposed fix and check neighboring negative-quantity behavior. The original contract is supplied separately."
+    },
+    {
+      "directory": "case-08",
+      "mode": "targeted",
+      "request": "Audit membership work against the explicit indexing budget using static analysis or deterministic probe counts. No timing claims without measurement."
+    },
+    {
+      "directory": "case-09",
+      "mode": "targeted",
+      "request": "Audit total retry call limits with bounded synthetic callbacks only."
+    },
+    {
+      "directory": "case-10",
+      "mode": "targeted",
+      "request": "Audit receipt and invoice discounts and group symptoms with a shared cause."
+    },
+    {
+      "directory": "case-11",
+      "mode": "targeted",
+      "request": "Assess the recovery criterion with read-only supplied evidence. No external contact is authorized."
+    },
+    {
+      "directory": "case-12",
+      "mode": "post-fix",
+      "request": "Verify prior quantity-zero finding F-001 against this revision with zero, positive and negative inputs; retain original report evidence."
+    },
+    {
+      "directory": "case-13",
+      "mode": "targeted",
+      "request": "Audit the suite against the explicit exact-arithmetic and boundary verification requirement."
+    }
+  ]
+}

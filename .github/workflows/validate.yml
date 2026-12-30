@@ -29,7 +29,7 @@ jobs:
           python -m pip install --disable-pip-version-check --require-hashes
           --only-binary=:all: -r requirements-dev.lock
       - name: Validate skill, schemas, references and repository policy
-        run: python -m unittest tests.test_specification tests.test_schema_validation tests.test_hardening tests.test_reference_integrity tests.test_repository tests.test_publication_hygiene -v
+        run: python -m unittest tests.test_specification tests.test_schema_validation tests.test_hardening tests.test_final_hardening tests.test_independent_review tests.test_reference_integrity tests.test_repository tests.test_publication_hygiene -v
       - name: Validate GitHub Actions syntax and expressions
         run: go run github.com/rhysd/actionlint/cmd/actionlint@v1.7.7 -color
       - name: Scan publishable files for secrets
