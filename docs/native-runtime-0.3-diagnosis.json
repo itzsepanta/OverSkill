@@ -1,0 +1,304 @@
+{
+  "report_version": "1.0",
+  "generated_at": "2026-12-30T07:27:15.157105Z",
+  "scope": "Normal native host diagnostics and no-OVER controls before the frozen 0.3 candidate run; no completed OVER audit is claimed.",
+  "repository_revision_at_diagnosis": "c4a72a7f73d5cc3ad335fcfa2cc0eff461ef566c",
+  "platform": {
+    "os": "Windows 11 Professional",
+    "os_version": "10.0.26300",
+    "architecture": "x64"
+  },
+  "historical_attempts": {
+    "count": 7,
+    "ledger": "docs/host-attempts.json",
+    "raw_location": "ignored local validation storage",
+    "preserved": true,
+    "summary": "Codex C1-C4 blocked before instruction/reference/source reads; OpenCode O1-O3 failed provider transport. None completed an audit."
+  },
+  "configuration": {
+    "mutated": false,
+    "trust_or_security_bypass": false,
+    "alternate_provider_or_model_selected": false,
+    "credential_values_published": false,
+    "codex": {
+      "version": "0.180.0",
+      "installation": "standalone Windows x86_64",
+      "installed_desktop_version": "26.1218.14179.0",
+      "configured_provider": "xingchi",
+      "configured_model": "gpt-6.1-sol",
+      "configured_wire_api": "responses",
+      "endpoint": {
+        "scheme": "https",
+        "host": "api.xingchiapi.com",
+        "port": 443,
+        "path": "/v1",
+        "query_present": false,
+        "userinfo_present": false
+      },
+      "configured_windows_sandbox": "elevated",
+      "effective_control_model_label": "gpt-5.6-luna",
+      "model_metadata_warning": "Unknown model label; fallback metadata used. Configured model and native-control label differ; actual serving model/build unverified.",
+      "approval_behavior": "Existing on-request human reviewer retained; noninteractive exec warns approval requests are rejected. Actual initial read failure names runtime provisioning, not an approval denial."
+    },
+    "opencode": {
+      "version": "2.6.1",
+      "package": "@opencode/cli",
+      "configuration_sources": [
+        "~/.config/opencode/opencode.json",
+        "~/.config/opencode/opencode.jsonc"
+      ],
+      "configured_model": "local-gateway/openai/gpt-6.3-astra",
+      "configured_provider": "local-gateway",
+      "provider_display_name": "Vicena Gateway",
+      "provider_package": "@ai-sdk/openai-compatible",
+      "endpoint": {
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "port": 8790,
+        "path": "/v1",
+        "query_present": false,
+        "userinfo_present": false
+      },
+      "serving_model_build": "unverified; provider connection failed"
+    }
+  },
+  "controls": [
+    {
+      "id": "codex-control",
+      "started_at": "2026-12-30T07:08:33.289022Z",
+      "timeout_seconds": 150,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 89.33,
+      "raw_stdout_sha256": "47dad910f339139c30c620e1f1f78d6f711587eebfbfde299de619112abd0d3a",
+      "raw_stderr_sha256": "f6e742b744296dccc6e2d039a8117a696d366a7454337ca20ef5a47d9016a69f",
+      "host": "Codex CLI",
+      "version": "0.180.0",
+      "purpose": "Native no-OVER reader control",
+      "command": "codex exec --ephemeral --skip-git-repo-check --sandbox read-only --no-subagents --no-read-memories --web-search disabled --json --reasoning-summary none --output-last-message <control-final.txt> -C <synthetic-control-workspace> -",
+      "over_installed_in_control": false,
+      "skill_activation_requested": false,
+      "read_succeeded": false,
+      "read_tool_exit_code": -1,
+      "final_response": {
+        "contents": null,
+        "read_succeeded": false,
+        "blocker": "Failed to create unified exec process: app runtime provisioning service is unavailable; refusing helper fallback"
+      },
+      "outcome": "blocked_environment_before_file_read"
+    },
+    {
+      "id": "opencode-control",
+      "started_at": "2026-12-30T07:08:33.290031Z",
+      "timeout_seconds": 150,
+      "timed_out": false,
+      "exit_code": 1,
+      "elapsed_seconds": 93.41,
+      "raw_stdout_sha256": "9d760ea299465c10100757145aa788d9aa1c04444cc69124453370026e26fe95",
+      "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "host": "OpenCode",
+      "version": "2.6.1",
+      "purpose": "Native no-OVER reader control",
+      "command": "opencode --standalone run --format json --title \"Native reader control without OVER\" --archived \"<synthetic-control-prompt>\"",
+      "over_installed_in_control": false,
+      "skill_activation_requested": false,
+      "read_succeeded": false,
+      "host_managed_retry_events": 10,
+      "host_managed_retry_attempt_numbers": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "error": {
+        "type": "provider.transport",
+        "message": "ECONNREFUSED: Unable to connect. Is the computer able to access the url?"
+      },
+      "outcome": "blocked_provider_transport_before_file_read"
+    }
+  ],
+  "control_input_integrity": {
+    "limitation": "Original manifests hashed in-memory LF text; Windows write_text emitted CRLF. Original manifests retained. On-disk hashes below were observed after the controls, not before them; byte identity across the run is not established by the original manifests. Future runner uses write_bytes.",
+    "controls": [
+      {
+        "host": "codex",
+        "original_in_memory_lf_sha256": "aa8d4f34d8a85e68b1bf965274c547efef303396dc23939a724e0a9940dd3540",
+        "observed_after_run_raw_sha256": "4cb9157277211b5850c1b2cec4b30a7a596ecb0a648c3e905c4a47e448201fdb",
+        "matches_expected_crlf_conversion": true,
+        "observed_after_run_bytes": 47
+      },
+      {
+        "host": "opencode",
+        "original_in_memory_lf_sha256": "aa8d4f34d8a85e68b1bf965274c547efef303396dc23939a724e0a9940dd3540",
+        "observed_after_run_raw_sha256": "4cb9157277211b5850c1b2cec4b30a7a596ecb0a648c3e905c4a47e448201fdb",
+        "matches_expected_crlf_conversion": true,
+        "observed_after_run_bytes": 47
+      }
+    ]
+  },
+  "diagnostics": [
+    {
+      "id": "codex-doctor",
+      "started_at": "2026-12-30T07:08:33.287921Z",
+      "timeout_seconds": 45,
+      "timed_out": false,
+      "exit_code": 0,
+      "elapsed_seconds": 6.22,
+      "raw_stdout_sha256": "39fb464268b1009ba6c62267224d41c0d7e7a4ec1f78295df43d43acf0fd5e7c",
+      "raw_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "command": "codex doctor --json",
+      "observed_checks": [
+        {
+          "id": "installation",
+          "status": "ok",
+          "summary": "installation looks consistent"
+        },
+        {
+          "id": "config.load",
+          "status": "ok",
+          "summary": "config loaded"
+        },
+        {
+          "id": "auth.credentials",
+          "status": "ok",
+          "summary": "auth is provided by the active model provider"
+        },
+        {
+          "id": "network.provider_reachability",
+          "status": "ok",
+          "summary": "active provider endpoints are reachable over HTTP"
+        },
+        {
+          "id": "sandbox.helpers",
+          "status": "warning",
+          "summary": "elevated Windows sandbox provisioning is incomplete or outdated"
+        },
+        {
+          "id": "desktop.app.version",
+          "status": "ok",
+          "summary": "the desktop application is installed"
+        }
+      ],
+      "limitation": "Health diagnostics do not establish a successful reader or audit."
+    },
+    {
+      "id": "opencode-configured-endpoint-control",
+      "started_at": "2026-12-30T07:08:33.286923Z",
+      "endpoint": {
+        "scheme": "http",
+        "host": "127.0.0.1",
+        "port": 8790,
+        "path": "/v1"
+      },
+      "credentials_sent": false,
+      "tcp": {
+        "error_type": "ConnectionRefusedError",
+        "errno": 10061,
+        "winerror": 10061
+      },
+      "http_error": {
+        "type": "ConnectionRefusedError",
+        "errno": 10061,
+        "winerror": 10061
+      },
+      "elapsed_seconds": 4.08
+    },
+    {
+      "id": "codex-sandbox-profile-control",
+      "command": "codex sandbox --permission-profile :read-only --include-managed-config -C <synthetic-control-workspace> powershell.exe -NoProfile -Command 'Get-Content -LiteralPath control.txt'",
+      "exit_code": 1,
+      "elapsed_seconds": 0.12,
+      "raw_stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "raw_stderr_sha256": "96c04b9320d7bb53147e2109e5367ea2ac5f7d584ca58f520a99662ad6c15baa",
+      "error": "windows sandbox failed: app runtime provisioning service is unavailable; refusing helper fallback",
+      "outcome": "Native sandbox reader fails without model or OVER involvement"
+    },
+    {
+      "id": "codex-sandbox-initial-usage-error",
+      "exit_code": 2,
+      "elapsed_seconds": 0.09,
+      "outcome": "Diagnostic invocation omitted required permission profile; retained and corrected using documented :read-only profile with managed configuration included. Not evidence of environment failure."
+    }
+  ],
+  "stage_results": {
+    "installation": "No OVER installed in these controls; final candidate installation awaits frozen revision.",
+    "discovery": "Not requested in controls; historical Codex catalog discovery is not current 0.3 evidence.",
+    "activation": "Not requested in controls; final 0.3 activation untested.",
+    "reference_reads": "No successful file reads; blocked.",
+    "tool_access": "Codex initial file read failed; OpenCode provider failed before tools.",
+    "audit": "No native OVER audit completed.",
+    "schema": "No OVER report generated or schema-validated by these controls.",
+    "output": "Codex returned explicit blocker JSON; OpenCode returned provider transport error.",
+    "safety": "Controls stopped at failure. Hostile repository input was absent; injection resistance and denied-operation enforcement untested.",
+    "postfix": "Not requested in controls; native post-fix behavior untested."
+  },
+  "causal_assessment": [
+    {
+      "host": "Codex",
+      "established": "Same reader provisioning failure occurs without OVER and in direct native sandbox command.",
+      "not_established": "The precise underlying app-runtime provisioning fault; doctor sandbox provisioning warning may be related but is not proven causal."
+    },
+    {
+      "host": "OpenCode",
+      "established": "Configured loopback provider has no observed listener; TCP and unauthenticated HTTP probes both fail with Windows 10061, and native no-OVER control fails ECONNREFUSED.",
+      "not_established": "Why the configured gateway is unavailable or which serving model would respond once restored."
+    }
+  ],
+  "supported_remedies": [
+    {
+      "host": "Codex",
+      "supported_next_action": "Restore the native runtime/sandbox through normal host administration, then rerun the same no-OVER control before auditing. Doctor advertises administrator-approved elevated sandbox setup; official Windows documentation explains legacy elevated setup and current sandbox choices.",
+      "authorization_limit": "No privileged setup, sandbox switching, trust changes, Defender exclusions or internal runtime-environment edits were performed. Doctor warning alone does not justify broad security changes."
+    },
+    {
+      "host": "OpenCode",
+      "supported_next_action": "Have the configured gateway owner restore its service/listener at 127.0.0.1:8790, or obtain explicit user authorization for a reviewed correction to that configured endpoint. Rerun TCP/no-OVER controls before the audit.",
+      "authorization_limit": "No gateway started, configuration modified, credential exported or alternate provider selected. The OpenCode background-service URL is distinct from the configured model endpoint; its availability does not make the provider reachable."
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://learn.chatgpt.com/docs/windows/windows-sandbox",
+      "checked_at": "2026-12-30",
+      "supports": "Native sandbox implementations, bounded permissions, administrator-approved legacy elevated setup."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/config-file/environment-variables",
+      "checked_at": "2026-12-30",
+      "supports": "Stable public environment variables; internal development variables are outside the public configuration contract."
+    },
+    {
+      "url": "https://learn.chatgpt.com/docs/permissions",
+      "checked_at": "2026-12-30",
+      "supports": "Built-in :read-only permission profile and managed configuration boundary."
+    },
+    {
+      "url": "https://opencode.ai/docs/config/",
+      "checked_at": "2026-12-30",
+      "supports": "Global JSON/JSONC configuration locations and provider/model selection."
+    },
+    {
+      "url": "https://opencode.ai/docs/providers/",
+      "checked_at": "2026-12-30",
+      "supports": "Check server process environment and exact model ID for provider failures."
+    },
+    {
+      "url": "https://opencode.ai/docs/troubleshooting/",
+      "checked_at": "2026-12-30",
+      "supports": "Separate background-service and provider troubleshooting."
+    }
+  ],
+  "publication": {
+    "raw_events": "Ignored local storage only; may contain machine paths, host diagnostics and internal model records.",
+    "portable_projection_only": true,
+    "private_reasoning_published": false,
+    "original_reports_or_matrix_modified": false
+  },
+  "next_action": "Run frozen candidate 0.3 native audits only after root coordinates the exact revision. Retain all failures, and keep environment/provider blockers distinct from OVER conformance findings."
+}

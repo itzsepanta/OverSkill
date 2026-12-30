@@ -34,6 +34,8 @@ Rerun the original reproductions and relevant adjacent regressions where authori
 
 Modes: **quick**, **full**, **targeted**, **post-fix**. Reports include scope, revision, evidence ledger, findings with confidence/state, weighted checkpoint scores, coverage, quality gate and independent-review status. Critical unresolved findings block the gate; scores cannot hide them. A quick/targeted/post-fix audit does not establish whole-project release readiness. See [usage](docs/usage.md) and [scoring](over/references/scoring-system.md).
 
+For canonical machine output, request one standalone JSON report per audit using contract `0.3.0` and policy `over-0.3`. Each report retains its own metadata and actual pre-inspection plan; raw outputs and validation diagnostics are preserved separately. Historical 0.2.0 results do not establish current conformance. See [reporting](over/references/reporting.md).
+
 ## Audit scope
 
 Project discovery; requirements; code quality; architecture; functional correctness; security; performance; UX and accessibility; testing quality; reliability; integration; data integrity; maintainability; deployment and operations; release readiness. The [dimension catalog](over/references/dimensions.md) routes to focused modules. Irrelevant checks are excluded with rationale; unavailable checks remain evidence gaps.

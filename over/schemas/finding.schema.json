@@ -22,7 +22,7 @@
   "properties": {
     "id": {
       "type": "string",
-      "pattern": "^F-[0-9]{3,}$"
+      "pattern": "^F-[0-9]{3,}(?![\\s\\S])"
     },
     "category": {
       "$ref": "#/$defs/dimension"
@@ -166,15 +166,15 @@
             },
             "finding_id": {
               "type": "string",
-              "pattern": "^F-[0-9]{3,}$"
+              "pattern": "^F-[0-9]{3,}(?![\\s\\S])"
             },
             "source_revision": {
               "type": "string",
-              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
             },
             "candidate_revision": {
               "type": "string",
-              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
             },
             "attempt_id": {
               "type": "string",
@@ -403,7 +403,7 @@
       "uniqueItems": true,
       "items": {
         "type": "string",
-        "pattern": "^E-[0-9]{3,}$"
+        "pattern": "^E-[0-9]{3,}(?![\\s\\S])"
       }
     }
   }

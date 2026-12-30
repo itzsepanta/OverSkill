@@ -54,7 +54,7 @@
     },
     "revision": {
       "type": "string",
-      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+      "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
     },
     "environment": {
       "type": "string",
@@ -275,7 +275,7 @@
         "properties": {
           "id": {
             "type": "string",
-            "pattern": "^R-[0-9]{3,}$"
+            "pattern": "^R-[0-9]{3,}(?![\\s\\S])"
           },
           "source": {
             "type": "string",
@@ -308,15 +308,6 @@
         "null"
       ],
       "additionalProperties": false,
-      "required": [
-        "audit_id",
-        "revision",
-        "finding_ids",
-        "repository_id",
-        "artifacts",
-        "findings",
-        "evidence"
-      ],
       "properties": {
         "audit_id": {
           "type": "string",
@@ -325,7 +316,7 @@
         },
         "revision": {
           "type": "string",
-          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
         },
         "finding_ids": {
           "type": "array",
@@ -333,7 +324,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^F-[0-9]{3,}$"
+            "pattern": "^F-[0-9]{3,}(?![\\s\\S])"
           }
         },
         "repository_id": {
@@ -355,11 +346,11 @@
               "path": {
                 "type": "string",
                 "minLength": 1,
-                "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+                "pattern": "^(?!/)(?![A-Za-z]:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000-\\u001f]+(?![\\s\\S])"
               },
               "sha256": {
                 "type": "string",
-                "pattern": "^[a-f0-9]{64}$"
+                "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
               }
             }
           },
@@ -378,8 +369,64 @@
           "items": {
             "$ref": "#/$defs/evidence"
           }
+        },
+        "status": {
+          "const": "unavailable"
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
         }
-      }
+      },
+      "description": "Exact retained prior audit; null when no baseline applies; or explicit unavailable baseline for post-fix. Unavailable history never authorizes fixed closure.",
+      "allOf": [
+        {
+          "if": {
+            "type": "object",
+            "required": [
+              "status"
+            ]
+          },
+          "then": {
+            "required": [
+              "status",
+              "reason",
+              "source"
+            ],
+            "properties": {
+              "audit_id": false,
+              "revision": false,
+              "finding_ids": false,
+              "repository_id": false,
+              "artifacts": false,
+              "findings": false,
+              "evidence": false
+            }
+          },
+          "else": {
+            "required": [
+              "audit_id",
+              "revision",
+              "finding_ids",
+              "repository_id",
+              "artifacts",
+              "findings",
+              "evidence"
+            ],
+            "properties": {
+              "status": false,
+              "reason": false,
+              "source": false
+            }
+          }
+        }
+      ]
     },
     "repository_id": {
       "type": "string",
@@ -400,11 +447,11 @@
           "path": {
             "type": "string",
             "minLength": 1,
-            "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+            "pattern": "^(?!/)(?![A-Za-z]:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000-\\u001f]+(?![\\s\\S])"
           },
           "sha256": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
           }
         }
       },
@@ -474,7 +521,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^E-[0-9]{3,}$"
+          "pattern": "^E-[0-9]{3,}(?![\\s\\S])"
         },
         "kind": {
           "enum": [
@@ -530,7 +577,7 @@
         },
         "revision": {
           "type": "string",
-          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+          "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
         },
         "review_binding": {
           "type": "object",
@@ -559,7 +606,7 @@
             },
             "revision": {
               "type": "string",
-              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})$"
+              "pattern": "^(?:[a-f0-9]{40}|[a-f0-9]{64}|snapshot:sha256:[a-f0-9]{64})(?![\\s\\S])"
             },
             "reviewer": {
               "type": "string",
@@ -586,7 +633,7 @@
             },
             "subject_sha256": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
             },
             "provenance": {
               "type": "string",
@@ -631,7 +678,7 @@
               "uniqueItems": true,
               "items": {
                 "type": "string",
-                "pattern": "^F-[0-9]{3,}$"
+                "pattern": "^F-[0-9]{3,}(?![\\s\\S])"
               }
             },
             "attempt_id": {
@@ -656,11 +703,11 @@
                   "path": {
                     "type": "string",
                     "minLength": 1,
-                    "pattern": "^(?!/)(?![A-Za-z]:)(?!.*(?:^|/)\\.\\.(?:/|$))[^\\\\]+$"
+                    "pattern": "^(?!/)(?![A-Za-z]:)(?![\\s\\S]*(?:^|/)\\.\\.(?:/|$))[^\\\\\\u0000-\\u001f]+(?![\\s\\S])"
                   },
                   "sha256": {
                     "type": "string",
-                    "pattern": "^[a-f0-9]{64}$"
+                    "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
                   }
                 }
               }
@@ -829,7 +876,7 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^C-[0-9]{3,}$"
+          "pattern": "^C-[0-9]{3,}(?![\\s\\S])"
         },
         "dimension": {
           "$ref": "finding.schema.json#/$defs/dimension"
@@ -872,7 +919,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^F-[0-9]{3,}$"
+            "pattern": "^F-[0-9]{3,}(?![\\s\\S])"
           }
         },
         "requirement_ids": {
@@ -880,7 +927,7 @@
           "uniqueItems": true,
           "items": {
             "type": "string",
-            "pattern": "^R-[0-9]{3,}$"
+            "pattern": "^R-[0-9]{3,}(?![\\s\\S])"
           }
         },
         "method": {

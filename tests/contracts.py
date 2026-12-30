@@ -95,6 +95,8 @@ def expected_summary(report):
     elif any(f["severity"] in {"high", "medium"} for f in confirmed):
         gate = "NEEDS CHANGES"
     elif (pending_severe or not checked or
+          (report["previous_audit"] is not None and
+           report["previous_audit"].get("status") == "unavailable") or
           any(c["mandatory"] and c["result"] == "not-run" for c in applicable) or
           (full and (checked != total or not approved or not full_plan_complete or
                      report["independence"]["scope"] != "release" or
@@ -146,7 +148,23 @@ def report_errors(report):
         return errors + ["unsupported RFC3339 timestamp"]
     if plan_time > report_time:
         errors.append("plan cannot postdate report")
-    previous = report["previous_audit"]
+    supplied_previous = report["previous_audit"]
+    unavailable_previous = supplied_previous is not None and supplied_previous.get("status") == "unavailable"
+    previous = None if unavailable_previous else supplied_previous
+    if unavailable_previous:
+        if report["mode"] != "post-fix":
+            errors.append("unavailable baseline is only valid for post-fix mode")
+        if not report["limitations"]:
+            errors.append("unavailable baseline requires an explicit limitation")
+    prior_evidence = {e["id"]: e for e in previous["evidence"]} if previous else {}
+
+    def historical(item):
+        """Ownership follows retained identity, without relabeling original records."""
+        return bool(previous and item["id"] in prior_evidence and
+                    item["context"]["audit_id"] == previous["audit_id"] and
+                    item["context"]["repository_id"] == previous["repository_id"] and
+                    item["revision"] == previous["revision"])
+
     for owner in [report] + ([previous] if previous else []):
         paths = [a["path"] for a in owner["artifacts"]]
         if len(paths) != len(set(paths)):
@@ -158,7 +176,7 @@ def report_errors(report):
         if times[item["id"]] > report_time:
             errors.append(f"{item['id']}: evidence cannot postdate report")
         context = item["context"]
-        original = context["stage"] == "original"
+        original = historical(item) or context["stage"] == "original"
         owner = previous if original else report
         if not owner or any((context["repository_id"] != report["repository_id"],
                              context["audit_id"] != owner["audit_id"],
@@ -188,9 +206,12 @@ def report_errors(report):
         return any(evidence.get(item_id, {}).get("execution_status") in {
             "passed", "failed", "observed"
         } and evidence.get(item_id, {}).get("kind") in kinds
-            and (not current or evidence.get(item_id, {}).get("revision") == report["revision"])
+            and (not current or (evidence.get(item_id, {}).get("revision") == report["revision"]
+                                 and evidence[item_id]["context"]["audit_id"] == report["audit_id"]
+                                 and not historical(evidence[item_id])))
             and (finding_id is None or finding_id in evidence[item_id]["context"]["finding_ids"])
-            and (stage is None or evidence[item_id]["context"]["stage"] == stage)
+            and (stage is None or (historical(evidence[item_id]) if stage == "original"
+                                  else evidence[item_id]["context"]["stage"] == stage))
             and (attempt is None or evidence[item_id]["context"]["attempt_id"] == attempt)
             and (not successful or evidence[item_id]["execution_status"] != "failed")
             for item_id in ids)
@@ -305,7 +326,7 @@ def report_errors(report):
         if len(original_evidence) != len(previous["evidence"]):
             errors.append("duplicate original evidence IDs")
         for item in report["evidence"]:
-            if item["context"]["stage"] == "original" and original_evidence.get(item["id"]) != item:
+            if (historical(item) or item["context"]["stage"] == "original") and original_evidence.get(item["id"]) != item:
                 errors.append(f"{item['id']}: original evidence content must be retained")
         for finding_id in previous["finding_ids"]:
             if finding_id not in findings:

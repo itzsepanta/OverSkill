@@ -2,6 +2,8 @@
 
 ## Unreleased — 0.3.0 final hardening
 
+- Require standalone canonical report objects with complete local metadata, preserved pre-inspection plans and validation of actual raw outputs; retain historical 0.2.0 results separately.
+- Clarify direct document-content inspection, unchanged original audit-stage evidence retention, and an explicit unavailable post-fix baseline that cannot establish closure or release readiness.
 - Bind approval decisions to complete subjects, reviewer roles/scopes and current chronology; document unauthenticated provenance limits.
 - Bind evidence to repository/audit/finding/stage/attempt/artifact contexts and immutable revisions; retain exact original records through post-fix inspection/execution verification.
 - Prevent missing applicable evidence from increasing scores; preserve partial/unverifiable findings and return controlled RFC3339 precision/range errors.

@@ -1,10 +1,15 @@
 # OVER audit — {{project}}
 
+Human report template. For requested machine/canonical JSON, emit one standalone
+0.3.0 audit-schema object per audit without this Markdown, a wrapper or extra
+properties. Follow the complete field and validation rules in [reporting](../references/reporting.md).
+
 Gate: {{status}}. Scope: {{scope}}. Release decision: {{decision}}.
 
 ## Context
 
 Audit ID / UTC date / mode: {{values}}\
+Persisted pre-inspection plan / actual planned_at / subsequent plan changes: {{values}}\
 Repository ID / immutable revision / artifact hashes / dirty state: {{values}}\
 Environment and available capabilities: {{values}}\
 Requirements and authorized operations: {{values}}\
@@ -12,9 +17,11 @@ Implementer / audit author / independent reviewer and review evidence: {{values}
 
 Structured contract: schema_version 0.3.0; planned_at, plan_changes, authorization,
 requirements with R-IDs/source/criterion, and previous_audit (null unless supplied).
-For post-fix mode previous_audit retains repository/audit identity, original revision,
-artifacts, findings and exact original evidence. Fixed closure records bound remediation
-inspection/execution authority, attempt, authorized artifacts and new verification.
+For a complete post-fix baseline previous_audit retains repository/audit identity,
+original revision, artifacts, findings and exact original evidence with unchanged stage
+labels. Otherwise use only the explicit unavailable object in [planning](../references/audit-planning.md),
+retain the limitation and leave closure unestablished. Fixed closure records bound
+remediation inspection/execution authority, attempt, authorized artifacts and new verification.
 
 ## Plan and results
 
@@ -32,7 +39,10 @@ Policy and gate explanation: {{over-0.3; first matching override}}.
 
 ## Evidence and execution ledger
 
-{{Evidence IDs, repository/audit/revision, finding IDs, stage, attempt, artifact hashes, UTC observations and redacted provenance. Commands include cwd, exit and actual execution status. Review records bind decision, complete subject digest, scope, reviewer and role. Digests do not authenticate identity.}}
+{{Evidence IDs, repository/audit/revision, finding IDs, stage, attempt, artifact hashes, actual UTC observations and redacted provenance. Each command record includes exact command, cwd and actual execution status, plus integer exit_code only when executed. Direct inspection of document content uses static; a quoted claim uses document. Review records bind decision, complete subject digest, scope, reviewer and role. Hashes provide integrity consistency, not authentication.}}
+
+Raw output / exact schema and Skill revision / actual validation command and result:
+{{separate preserved artifacts or explicit unavailable validation; do not invent a receipt}}.
 
 ## Limitations and next actions
 
