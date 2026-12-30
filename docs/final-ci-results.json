@@ -1,5 +1,7 @@
 {
-  "status": "pending new main commit",
+  "status": "will be populated with final publication-head runs after this documentation commit is pushed",
+  "implementation_commit": "a63b80f29d9d0f7567bf597d5d893b6761792cf7",
   "passed_jobs": 0,
-  "historical_checks_count_as_final": false
+  "historical_checks_count_as_final": false,
+  "required_jobs": 5
 }

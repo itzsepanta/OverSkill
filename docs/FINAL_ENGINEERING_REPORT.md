@@ -100,7 +100,7 @@ Before deleting feat/over-quality-hardening, fetch confirmed zero unique commits
 
 ## Publication and CI
 
-Pending the new main commit and fresh CI at initial report assembly. Earlier green checks are not counted as final-head verification. Actual implementation SHA and workflow/job results will be recorded here after publication; the [CI ledger](final-ci-results.json) retains exact tested heads.
+The implementation and validation package was committed and pushed normally to `main` at `a63b80f29d9d0f7567bf597d5d893b6761792cf7`. The report-containing publication head is supplied exactly in the final handover after this documentation commit; no history rewrite or force push is used. Earlier green checks are not counted as final-head verification. The [CI ledger](final-ci-results.json) records the exact final-head workflow runs and five successful jobs after publication.
 
 ## Acceptance decision
 
